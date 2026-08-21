@@ -891,6 +891,101 @@ a {
   font-size: 12.5px;
 }
 
+/* 更新公告卡片 */
+.login-notice {
+  margin-top: 22px;
+  padding: 16px 18px 14px;
+  border: 1px solid #e3ebe6;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f7fbf8 0%, #f1f6f3 100%);
+  box-shadow: 0 1px 3px rgba(16, 42, 33, 0.05);
+}
+
+.login-notice-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-notice-version {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 46px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #1f7a5a 0%, #0e5c42 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px rgba(14, 92, 66, 0.24);
+}
+
+.login-notice-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.login-notice-title strong {
+  color: #24332d;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.login-notice-title span {
+  color: #8a9b94;
+  font-size: 11px;
+}
+
+.login-notice-new {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f6a623;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 2px 6px rgba(246, 166, 35, 0.4);
+}
+
+.login-notice-items {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-notice-items li {
+  position: relative;
+  padding: 5px 0 5px 18px;
+  color: #4c5f58;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.login-notice-items li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1f7a5a;
+  opacity: 0.8;
+}
+
+.login-notice-ack {
+  margin-top: 6px;
+  padding: 0;
+  font-size: 12px;
+}
+
 .login-submit {
   width: 100%;
   height: 46px;

@@ -83,6 +83,28 @@
         </el-form>
 
         <div class="login-card-foot">账号 Fujo · 环境账号模式</div>
+
+        <div v-if="notice" class="login-notice" :class="{ 'is-new': isNewNotice }">
+          <div class="login-notice-head">
+            <div class="login-notice-version">v{{ notice.version.replace(/^v/, "") }}</div>
+            <div class="login-notice-title">
+              <strong>{{ notice.title }}</strong>
+              <span>{{ notice.released_at }}</span>
+            </div>
+            <span v-if="isNewNotice" class="login-notice-new">NEW</span>
+          </div>
+          <ul class="login-notice-items">
+            <li v-for="(item, index) in notice.items" :key="index">{{ item }}</li>
+          </ul>
+          <el-button
+            v-if="isNewNotice"
+            type="text"
+            class="login-notice-ack"
+            @click="acknowledgeNotice"
+          >
+            我知道了
+          </el-button>
+        </div>
       </div>
     </section>
   </main>
@@ -91,8 +113,10 @@
 <script>
 import { landingRoute } from "../../router";
 import { getStorage, removeStorage, setStorage } from "../../utils/storage";
+import { fetchLatestNotice } from "../../api/notice";
 
 const REMEMBER_KEY = "meiyile.remembered";
+const NOTICE_READ_KEY = "meiyile.notice_read";
 const REMEMBER_MS = 24 * 60 * 60 * 1000; // 24 小时
 
 // 简单混淆（非安全加密），避免密码明文落盘
@@ -124,6 +148,8 @@ export default {
       },
       rememberMe: false,
       loading: false,
+      notice: null,
+      readVersion: getStorage(NOTICE_READ_KEY, ""),
       rules: {
         username: [{ required: true, message: "请输入账号", trigger: "blur" }],
         password: [{ required: true, message: "请输入密码", trigger: "blur" }],
@@ -134,11 +160,38 @@ export default {
     demoEnabled() {
       return process.env.VUE_APP_DEMO_AUTH !== "false";
     },
+    // 公告版本 > 已读版本 → 高亮 NEW（git 上传不改变版本号，不会触发）
+    isNewNotice() {
+      if (!this.notice || !this.notice.version) {
+        return false;
+      }
+      return this.notice.version !== this.readVersion;
+    },
   },
   created() {
     this.restoreRemembered();
+    this.fetchNotice();
   },
   methods: {
+    async fetchNotice() {
+      try {
+        const data = await fetchLatestNotice({
+          showLoading: false,
+          skipAuthRedirect: true,
+        });
+        if (data && data.version) {
+          this.notice = data;
+        }
+      } catch (error) {
+        // 公告不可用不影响登录
+      }
+    },
+    acknowledgeNotice() {
+      if (this.notice && this.notice.version) {
+        this.readVersion = this.notice.version;
+        setStorage(NOTICE_READ_KEY, this.notice.version);
+      }
+    },
     // 读取 24 小时内记住的账号密码并自动填充
     restoreRemembered() {
       const stored = getStorage(REMEMBER_KEY, null);
