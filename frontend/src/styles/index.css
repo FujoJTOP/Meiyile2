@@ -1029,3 +1029,169 @@ a {
   line-height: 1.5;
   color: #8a9b94;
 }
+
+/* ============ 后台界面 v2：保留上边栏操作范式，统一品牌绿 + 精致化 ============ */
+
+/* 页面内容区：统一底色与内边距 */
+.app-content {
+  padding: 28px 32px;
+  background: #f3f6f4;
+}
+
+/* 卡片：圆角 + 柔和层次 */
+.el-card {
+  border: 1px solid #e3ebe6;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(16, 42, 33, 0.05);
+}
+
+/* 页面标题区 */
+.page-heading {
+  margin-bottom: 22px;
+}
+
+.page-heading h1 {
+  letter-spacing: 0.01em;
+}
+
+/* 表格：表头浅绿、行高舒适、hover 有反馈 */
+.el-table {
+  border-radius: 10px;
+  overflow: hidden;
+  color: #2f443a;
+  font-size: 13.5px;
+}
+
+.el-table th.el-table__cell {
+  background: #edf3ef;
+  color: #2f443a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 11px 0;
+}
+
+.el-table td.el-table__cell {
+  padding: 11px 0;
+}
+
+.el-table th.el-table__cell,
+.el-table td.el-table__cell {
+  border-bottom: 1px solid #e6ede8;
+}
+
+.el-table--border,
+.el-table--group {
+  border-color: #e6ede8;
+}
+
+.el-table--border th.el-table__cell,
+.el-table--border td.el-table__cell {
+  border-right: 1px solid #e6ede8;
+}
+
+.el-table .el-table__row:hover > td.el-table__cell {
+  background: #f2f8f4;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafcfa;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped.current-row td.el-table__cell,
+.el-table__body tr.current-row > td.el-table__cell {
+  background: #e9f5ef;
+}
+
+.el-table__fixed,
+.el-table__fixed-right {
+  background: #ffffff;
+}
+
+/* 分页：品牌绿 active + 圆角 */
+.el-pagination.is-background .el-pager li {
+  border-radius: 6px;
+}
+
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background: var(--myl-primary);
+  color: #ffffff;
+}
+
+.el-pagination.is-background .el-pager li:hover {
+  color: var(--myl-primary);
+}
+
+.el-pagination.is-background .el-pager li:not(.disabled).active:hover {
+  color: #ffffff;
+}
+
+/* 弹窗：圆角 + 头部/底部层次 */
+.el-dialog {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #edf2ef;
+}
+
+.el-dialog__title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.el-dialog__body {
+  padding: 22px 24px;
+}
+
+.el-dialog__footer {
+  padding: 14px 24px 18px;
+  border-top: 1px solid #edf2ef;
+}
+
+/* 输入框/选择器：聚焦品牌绿 + 柔和光晕 */
+.el-input__inner,
+.el-textarea__inner {
+  border-radius: 8px;
+}
+
+.el-input__inner:focus,
+.el-textarea__inner:focus {
+  border-color: var(--myl-primary);
+  box-shadow: 0 0 0 3px rgba(11, 110, 80, 0.12);
+}
+
+.el-select .el-input.is-focus .el-input__inner {
+  border-color: var(--myl-primary);
+  box-shadow: 0 0 0 3px rgba(11, 110, 80, 0.12);
+}
+
+/* 标签：统一圆角 */
+.el-tag {
+  border-radius: 5px;
+}
+
+/* 顶栏：底部阴影层次 */
+.topbar {
+  box-shadow: 0 2px 14px rgba(4, 26, 18, 0.25);
+  position: relative;
+  z-index: 5;
+}
+
+/* 表单 label 加粗 */
+.el-form-item__label {
+  font-weight: 600;
+}
+
+/* 消息框 / 下拉菜单圆角 */
+.el-message-box {
+  border-radius: 12px;
+}
+
+.el-select-dropdown,
+.el-dropdown-menu {
+  border-radius: 8px;
+}
