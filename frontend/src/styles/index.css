@@ -87,9 +87,11 @@ a {
   min-height: 100%;
 }
 
-/* 应用整体淡入（衔接启动屏淡出） */
+/* 应用整体淡入（衔接启动屏淡出）。
+   注意：不能用 fill-mode: both——fill 阶段会永久创建 stacking context，
+   导致 body 下挂载的 v-modal 遮罩盖过应用内所有弹窗（z-index 失效）。 */
 .app-fade-in {
-  animation: app-fade 0.4s ease-out both;
+  animation: app-fade 0.4s ease-out;
 }
 
 @keyframes app-fade {
@@ -115,6 +117,60 @@ a {
 .page-fade-leave-to {
   opacity: 0;
   transform: translateY(-4px);
+}
+
+/* 启动提示框：系统仍在开发中 */
+.dev-notice-box {
+  border-radius: 10px;
+}
+
+.dev-notice-box .el-message-box__header {
+  padding-bottom: 6px;
+}
+
+.dev-notice-box .el-message-box__title {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.dev-notice-box .el-message-box__content {
+  padding: 14px 20px 8px;
+}
+
+.dev-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dev-notice-icon {
+  color: #0b6e50;
+  animation: dev-spin 7s linear infinite;
+}
+
+.dev-notice-title {
+  margin: 14px 0 6px;
+  color: #24332d;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.dev-notice-note {
+  margin: 0;
+  color: #7a8d85;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+@keyframes dev-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .topbar {
