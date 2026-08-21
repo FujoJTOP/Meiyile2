@@ -146,6 +146,16 @@ const actions = {
     commit("SET_INITIALIZED", true);
     return demoUser;
   },
+  /**
+   * 页面刷新（F5/地址栏回车）时强制重新登录：只清本地状态，不请求 API。
+   * 店面共享电脑场景下，防止别人刷新后直接进入系统。
+   */
+  clearLocalSession({ commit }) {
+    clearSession();
+    commit("SET_TOKEN", "");
+    commit("SET_USER", null);
+    commit("SET_INITIALIZED", true);
+  },
 };
 
 export default {

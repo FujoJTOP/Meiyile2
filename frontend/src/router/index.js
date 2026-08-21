@@ -85,7 +85,43 @@ const router = new Router({
   },
 });
 
+/**
+ * 判断当前页面是否为整页刷新（F5/地址栏回车），SPA 内部跳转不算。
+ *
+ * @return {boolean}
+ */
+function isPageReload() {
+  try {
+    const entries = performance.getEntriesByType("navigation");
+    if (entries && entries.length) {
+      return entries[0].type === "reload";
+    }
+  } catch (error) {
+    // 忽略不支持的环境
+  }
+  try {
+    return performance.navigation && performance.navigation.type === 1;
+  } catch (error) {
+    return false;
+  }
+}
+
 router.beforeEach(async (to, from, next) => {
+  // 整页刷新时强制重新登录：清掉本地会话并回到登录页（保留 redirect 参数）。
+  // 只在页面加载后的首次导航判断（from.name 为空），避免 SPA 内部跳转被误判。
+  if (!from.name && isPageReload()) {
+    await store.dispatch("auth/clearLocalSession");
+    if (to.name !== "Login") {
+      next({
+        name: "Login",
+        query: {
+          redirect: to.fullPath,
+        },
+      });
+      return;
+    }
+  }
+
   await store.dispatch("auth/initialize");
 
   const requiresAuth = to.matched.some((route) => route.meta.requiresAuth);
