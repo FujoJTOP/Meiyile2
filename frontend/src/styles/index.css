@@ -1828,7 +1828,9 @@ a {
     radial-gradient(40% 70% at 92% 90%, rgba(159, 212, 190, 0.2), transparent 58%),
     linear-gradient(135deg, #123f2e 0%, #0e3b2c 100%);
   color: #ffffff;
-  box-shadow: 0 14px 34px rgba(14, 59, 44, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 34px rgba(14, 59, 44, 0.22);
   overflow: hidden;
 }
 
@@ -1849,12 +1851,14 @@ a {
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .home-hero p {
   margin: 12px 0 0;
   color: #b9cec3;
   font-size: 15px;
+  text-wrap: pretty;
 }
 
 .home-hero-stat {
@@ -1932,6 +1936,7 @@ a {
 .home-metric-note {
   color: #8a9b94;
   font-size: 12.5px;
+  text-wrap: pretty;
 }
 
 /* 快捷入口 */
@@ -1979,6 +1984,15 @@ a {
   box-shadow: 0 14px 28px rgba(16, 42, 33, 0.1);
 }
 
+.home-quick-item:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.home-quick-item:focus-visible {
+  outline: 2px solid var(--myl-primary);
+  outline-offset: 2px;
+}
+
 .home-quick-icon {
   display: inline-flex;
   align-items: center;
@@ -1988,6 +2002,7 @@ a {
   border-radius: 13px;
   color: #ffffff;
   font-size: 20px;
+  line-height: 1;
   box-shadow: 0 6px 14px rgba(14, 59, 44, 0.18);
 }
 
@@ -2000,6 +2015,7 @@ a {
 .home-quick-desc {
   color: #8a9b94;
   font-size: 12.5px;
+  text-wrap: pretty;
 }
 
 /* 公告条 */
