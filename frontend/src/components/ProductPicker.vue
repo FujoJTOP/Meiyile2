@@ -35,6 +35,11 @@
         width="46"
         align="center"
       ></el-table-column>
+      <el-table-column label="行号" width="56" align="center">
+        <template slot-scope="scope">
+          {{ scope.$index + 1 + (page - 1) * pageSize }}
+        </template>
+      </el-table-column>
       <el-table-column
         label="商品编号"
         prop="code"
@@ -46,9 +51,9 @@
         min-width="200"
       ></el-table-column>
       <el-table-column
-        label="单位"
+        label="辅助单位"
         prop="aux_unit"
-        width="110"
+        width="120"
       ></el-table-column>
       <el-table-column label="零售价" width="90" align="right">
         <template slot-scope="scope">{{

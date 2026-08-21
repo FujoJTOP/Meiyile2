@@ -118,12 +118,21 @@
           prop="full_name"
           min-width="180"
         ></el-table-column>
-        <el-table-column label="仓库" width="90">
+        <el-table-column label="仓库编号" width="100">
+          <template slot-scope="scope"
+            ><el-input
+              v-model.trim="scope.row.warehouse_no"
+              size="small"
+              placeholder="仓库编号"
+            ></el-input
+          ></template>
+        </el-table-column>
+        <el-table-column label="仓库全名" width="120">
           <template slot-scope="scope"
             ><el-input
               v-model.trim="scope.row.warehouse_name"
               size="small"
-              placeholder="仓库"
+              placeholder="仓库全名"
             ></el-input
           ></template>
         </el-table-column>
@@ -132,6 +141,16 @@
           prop="aux_unit"
           width="100"
         ></el-table-column>
+        <el-table-column label="辅助数量" width="100">
+          <template slot-scope="scope"
+            ><el-input-number
+              v-model="scope.row.aux_qty"
+              :min="0"
+              :precision="2"
+              size="small"
+            ></el-input-number
+          ></template>
+        </el-table-column>
         <el-table-column label="数量" width="100">
           <template slot-scope="scope"
             ><el-input-number
@@ -139,7 +158,7 @@
               :min="0"
               :precision="2"
               size="small"
-              @change="recalc(scope.row)"
+              @change="changeQty(scope.row)"
             ></el-input-number
           ></template>
         </el-table-column>
@@ -159,7 +178,7 @@
             formatNum(scope.row.amount)
           }}</template>
         </el-table-column>
-        <el-table-column label="折扣%" width="90">
+        <el-table-column label="折扣" width="90">
           <template slot-scope="scope"
             ><el-input-number
               v-model="scope.row.discount"
@@ -181,9 +200,18 @@
             formatNum(scope.row.discounted_amount)
           }}</template>
         </el-table-column>
-        <el-table-column label="备注" width="120">
+        <el-table-column label="单据备注" width="120">
           <template slot-scope="scope"
             ><el-input v-model.trim="scope.row.note" size="small"></el-input
+          ></template>
+        </el-table-column>
+        <el-table-column label="状态" width="90">
+          <template slot-scope="scope"
+            ><el-input
+              v-model.trim="scope.row.status"
+              size="small"
+              placeholder="状态"
+            ></el-input
           ></template>
         </el-table-column>
         <el-table-column label="操作" width="70" fixed="right">
@@ -366,6 +394,8 @@ export default {
           amount: Number(item.amount),
           discounted_price: Number(item.discounted_price),
           discounted_amount: Number(item.discounted_amount),
+          aux_qty: Number(item.aux_qty || 0),
+          status: item.status || "",
           aux_unit: item.unit_relation ? `1件=${item.unit_relation}支` : "",
         }));
       } catch (error) {
@@ -404,10 +434,20 @@ export default {
           discounted_price: 0,
           discounted_amount: 0,
           note: "",
+          status: "",
         };
         this.recalc(item);
         this.items.push(item);
       });
+    },
+    // 数量变化：联动辅助数量（辅助数量 = 数量 ÷ 单位关系），再重算金额
+    changeQty(item) {
+      const relation = Number(item.unit_relation || 0);
+      item.aux_qty =
+        relation > 0
+          ? Math.round((Number(item.qty || 0) / relation) * 100) / 100
+          : 0;
+      this.recalc(item);
     },
     recalc(item) {
       const amount =
@@ -451,6 +491,7 @@ export default {
             warehouse_no: item.warehouse_no || "",
             warehouse_name: item.warehouse_name || "",
             note: item.note,
+            status: item.status || "",
           })),
         };
         await createPurchaseOrder(payload);
