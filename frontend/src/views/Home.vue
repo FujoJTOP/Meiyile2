@@ -1,31 +1,33 @@
 <template>
   <section class="home-page">
-    <div class="page-heading">
-      <div>
-        <span class="page-kicker">WORKSPACE</span>
-        <h1>欢迎回来，{{ displayName }}</h1>
-        <p>这是你的工作台。今天从一笔销售单开始吧。</p>
+    <div class="home-hero">
+      <div class="home-hero-copy">
+        <span class="home-hero-eyebrow">MEIYILE · WORKSPACE</span>
+        <h1>你好，{{ displayName }}</h1>
+        <p>把冰淇淋生意，放进一个系统。</p>
       </div>
-      <el-button type="primary" icon="el-icon-plus" @click="goCreateSale">
-        新增销售单
-      </el-button>
-    </div>
-
-    <div class="home-stats">
-      <div class="home-stat" v-for="stat in statCards" :key="stat.label">
-        <div class="home-stat-icon" :style="{ background: stat.bg }">
-          <i :class="stat.icon"></i>
-        </div>
-        <div class="home-stat-body">
-          <span class="home-stat-label">{{ stat.label }}</span>
-          <strong class="home-stat-value">{{ stat.value }}</strong>
-          <span class="home-stat-note">{{ stat.note }}</span>
-        </div>
+      <div class="home-hero-stat">
+        <span>今日销售</span>
+        <strong>¥{{ formatNum(stats.today_sale_amount) }}</strong>
+        <em>{{ today }} · {{ stats.today_sale_count }} 张单据</em>
       </div>
     </div>
 
-    <el-card shadow="never" class="home-card">
-      <div slot="header" class="home-card-head">
+    <div class="home-metrics">
+      <div
+        v-for="m in metrics"
+        :key="m.label"
+        class="home-metric"
+        :style="{ '--m-color': m.color }"
+      >
+        <span class="home-metric-label">{{ m.label }}</span>
+        <strong class="home-metric-value">{{ m.value }}</strong>
+        <span class="home-metric-note">{{ m.note }}</span>
+      </div>
+    </div>
+
+    <div class="home-section">
+      <div class="home-section-head">
         <strong>快捷入口</strong>
         <span>常用功能，一键直达</span>
       </div>
@@ -44,13 +46,28 @@
           <span class="home-quick-desc">{{ entry.desc }}</span>
         </button>
       </div>
-    </el-card>
+    </div>
+
+    <div v-if="notice" class="home-notice">
+      <div class="home-notice-version">
+        v{{ notice.version.replace(/^v/, "") }}
+      </div>
+      <div class="home-notice-copy">
+        <strong>{{ notice.title }}</strong>
+        <span>{{ notice.released_at }} · 点击"我知道了"查看</span>
+      </div>
+      <el-button type="text" @click="acknowledgeNotice">我知道了</el-button>
+    </div>
   </section>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
 import { fetchDashboard } from "../api/dashboard";
+import { fetchLatestNotice } from "../api/notice";
+import { getStorage, setStorage } from "../utils/storage";
+
+const NOTICE_READ_KEY = "meiyile.notice_read";
 
 export default {
   name: "HomeView",
@@ -63,6 +80,7 @@ export default {
         today_sale_count: 0,
         today_sale_amount: 0,
       },
+      notice: null,
       quickEntries: [
         {
           name: "商品信息",
@@ -97,41 +115,38 @@ export default {
   },
   computed: {
     ...mapGetters("auth", ["displayName"]),
-    statCards() {
+    today() {
+      const d = new Date();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    },
+    metrics() {
       return [
         {
           label: "商品",
           value: this.stats.product_count,
           note: "商品档案总数",
-          icon: "el-icon-goods",
-          bg: "linear-gradient(135deg, #1f7a5a, #0e5c42)",
+          color: "#1f7a5a",
         },
         {
           label: "单位",
           value: this.stats.unit_count,
           note: "客户 / 供应商",
-          icon: "el-icon-s-shop",
-          bg: "linear-gradient(135deg, #2f9e73, #1f7a5a)",
+          color: "#2f9e73",
         },
         {
           label: "销售单",
           value: this.stats.sale_order_count,
           note: "累计单据",
-          icon: "el-icon-document",
-          bg: "linear-gradient(135deg, #0f7a58, #0b6e50)",
-        },
-        {
-          label: "今日销售",
-          value: this.stats.today_sale_count,
-          note: `今日 ¥${this.stats.today_sale_amount}`,
-          icon: "el-icon-trend-charts",
-          bg: "linear-gradient(135deg, #12836a, #0e5c42)",
+          color: "#0f7a58",
         },
       ];
     },
   },
   created() {
     this.fetchStats();
+    this.fetchNotice();
   },
   methods: {
     async fetchStats() {
@@ -153,11 +168,37 @@ export default {
         // 概览失败不影响页面
       }
     },
+    async fetchNotice() {
+      try {
+        const data = await fetchLatestNotice({
+          showLoading: false,
+          skipAuthRedirect: true,
+        });
+        if (
+          data &&
+          data.version &&
+          data.version !== getStorage(NOTICE_READ_KEY, "")
+        ) {
+          this.notice = data;
+        }
+      } catch (error) {
+        // 公告不可用不影响
+      }
+    },
+    acknowledgeNotice() {
+      if (this.notice) {
+        setStorage(NOTICE_READ_KEY, this.notice.version);
+        this.notice = null;
+      }
+    },
     go(to) {
       this.$router.push(to);
     },
-    goCreateSale() {
-      this.$router.push({ name: "SaleOrderCreate" });
+    formatNum(value) {
+      if (value === null || value === undefined) {
+        return "0";
+      }
+      return String(Number(value));
     },
   },
 };
