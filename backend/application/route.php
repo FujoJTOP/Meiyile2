@@ -48,6 +48,10 @@ Route::delete('/api/product-categories/:id', 'index/ProductCategory/delete', arr
 // Basic information: units (customers/suppliers) and their applicable price.
 Route::get('/price-types', 'index/Unit/priceTypes');
 Route::get('/api/price-types', 'index/Unit/priceTypes');
+
+// Topbar weather proxy (IP/coordinate based, cached 30 minutes).
+Route::get('/weather', 'index/Weather/index');
+Route::get('/api/weather', 'index/Weather/index');
 Route::get('/units', 'index/Unit/index');
 Route::post('/units', 'index/Unit/save');
 Route::put('/units/:id', 'index/Unit/update', array(), array('id' => '\d+'));
