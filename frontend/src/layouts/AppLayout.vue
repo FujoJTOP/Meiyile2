@@ -23,6 +23,9 @@
         mode="horizontal"
         class="top-menu"
       >
+        <el-menu-item index="/home">
+          <span>首页</span>
+        </el-menu-item>
         <el-submenu index="entry">
           <template slot="title">业务录入</template>
           <el-menu-item index="/entry/sale">

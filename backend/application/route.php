@@ -56,6 +56,10 @@ Route::get('/api/weather', 'index/Weather/index');
 Route::get('/notice/latest', 'index/Notice/latest');
 Route::get('/api/notice/latest', 'index/Notice/latest');
 
+// Home dashboard overview.
+Route::get('/dashboard', 'index/Dashboard/index');
+Route::get('/api/dashboard', 'index/Dashboard/index');
+
 // Business entry: sale orders (sales/delivery notes).
 // 注意：ThinkPHP 5.0 路由按注册顺序前缀匹配，带 :id 的规则必须放在无参数规则之前，
 // 否则 /sale-orders/2 会被 /sale-orders（index）先匹配。

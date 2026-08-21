@@ -2,6 +2,7 @@ import Vue from "vue";
 import Router from "vue-router";
 
 import AppLayout from "../layouts/AppLayout.vue";
+import HomeView from "../views/Home.vue";
 import EntryHome from "../views/entry/EntryHome.vue";
 import SaleOrderList from "../views/entry/SaleOrderList.vue";
 import SaleOrderCreate from "../views/entry/SaleOrderCreate.vue";
@@ -14,7 +15,7 @@ import store from "../store";
 
 Vue.use(Router);
 
-export const landingRoute = "/basic/product";
+export const landingRoute = "/home";
 
 const router = new Router({
   mode: "history",
@@ -34,6 +35,15 @@ const router = new Router({
       component: AppLayout,
       redirect: landingRoute,
       children: [
+        {
+          path: "/home",
+          name: "Home",
+          component: HomeView,
+          meta: {
+            requiresAuth: true,
+            title: "主页",
+          },
+        },
         {
           path: "/entry",
           name: "EntryHome",
