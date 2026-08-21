@@ -266,6 +266,11 @@ a {
   z-index: 0;
 }
 
+/* 子菜单下拉箭头：隐藏，避免角标占宽度导致胶囊把箭头也包进去（hover 仍可展开） */
+.top-menu.el-menu--horizontal > .el-submenu .el-submenu__title .el-icon-arrow-down {
+  display: none;
+}
+
 /* 文字浮在胶囊之上 */
 .top-menu.el-menu--horizontal > .el-menu-item > *,
 .top-menu.el-menu--horizontal > .el-submenu .el-submenu__title > * {
