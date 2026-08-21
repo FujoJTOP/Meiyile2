@@ -19,10 +19,10 @@
           <el-select
             v-model="filters.type"
             placeholder="全部类型"
-            clearable
             style="width: 140px"
             @change="handleSearch"
           >
+            <el-option label="全部" value=""></el-option>
             <el-option label="销售单" value="sale"></el-option>
             <el-option label="进货单" value="purchase"></el-option>
           </el-select>
