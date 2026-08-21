@@ -3,15 +3,17 @@
 namespace app\index\controller;
 
 /**
- * 天气代理（顶栏氛围）：优先按浏览器坐标查询，否则按服务器 IP 定位。
+ * 天气代理（顶栏氛围）：天气反映"使用者本地"而非服务器所在位置。
  *
+ * 优先浏览器坐标（lat/lon 参数，来自 Geolocation 授权）；
+ * 否则用请求方公网 IP（REMOTE_ADDR）经 ipwho.is 反查城市坐标。
  * 数据源为 wttr.in（免费、无需 key），响应精简后缓存 30 分钟；
  * 上游不可用时返回 data=null，前端自动降级为纯季节动画。
  */
 class Weather extends ApiController
 {
     /**
-     * GET /api/weather?lat=..&lon=..（可选坐标）
+     * GET /api/weather?lat=..&lon=..（可选浏览器坐标）
      *
      * @return mixed
      */
@@ -26,7 +28,8 @@ class Weather extends ApiController
         $lon = trim((string)$this->input('lon', ''));
         $isCoord = $lat !== '' && $lon !== '';
 
-        $cacheFile = $this->cacheFile($isCoord ? $lat . ',' . $lon : 'ip');
+        $cacheKey = $isCoord ? 'coord-' . $lat . ',' . $lon : 'client-ip';
+        $cacheFile = $this->cacheFile($cacheKey);
 
         $cached = @file_get_contents($cacheFile);
         if ($cached !== false) {
@@ -37,10 +40,18 @@ class Weather extends ApiController
             }
         }
 
-        $url = 'https://wttr.in/'
-            . ($isCoord ? urlencode($lat . ',' . $lon) : '')
-            . '?format=j1';
+        $target = '';
+        if ($isCoord) {
+            $target = urlencode($lat . ',' . $lon);
+        } else {
+            $target = $this->locateByClientIp();
+        }
 
+        if ($target === '') {
+            return $this->ok(null, '天气暂不可用');
+        }
+
+        $url = 'https://wttr.in/' . $target . '?format=j1';
         $ctx = stream_context_create(array(
             'http' => array('timeout' => 8, 'ignore_errors' => true),
         ));
@@ -76,6 +87,39 @@ class Weather extends ApiController
         );
 
         return $this->ok($data);
+    }
+
+    /**
+     * 用请求方公网 IP 反查城市坐标（ipwho.is 免费接口）。
+     *
+     * @return string 坐标串（lat,lon），失败返回空串
+     */
+    private function locateByClientIp()
+    {
+        $ip = isset($_SERVER['REMOTE_ADDR'])
+            ? trim((string)$_SERVER['REMOTE_ADDR'])
+            : '';
+        if ($ip === '' || $ip === '127.0.0.1') {
+            return '';
+        }
+
+        $url = 'https://ipwho.is/' . rawurlencode($ip);
+        $ctx = stream_context_create(array(
+            'http' => array('timeout' => 6, 'ignore_errors' => true),
+        ));
+        $raw = @file_get_contents($url, false, $ctx);
+        $json = json_decode((string)$raw, true);
+        if (!is_array($json) || empty($json['success'])) {
+            return '';
+        }
+
+        $lat = isset($json['latitude']) ? (float)$json['latitude'] : 0;
+        $lon = isset($json['longitude']) ? (float)$json['longitude'] : 0;
+        if ($lat == 0 && $lon == 0) {
+            return '';
+        }
+
+        return number_format($lat, 4, '.', '') . ',' . number_format($lon, 4, '.', '');
     }
 
     /**
