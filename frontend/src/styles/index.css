@@ -239,29 +239,59 @@ a {
 
 .top-menu.el-menu--horizontal > .el-menu-item,
 .top-menu.el-menu--horizontal > .el-submenu .el-submenu__title {
+  position: relative;
   height: 64px;
   margin: 0 3px;
   padding: 0 16px;
   border-bottom: 0;
-  border-radius: 10px;
+  border-radius: 0;
   font-size: 15px;
   color: #b9c8c2;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-/* Element UI 水平菜单默认给 hover 项加纯白背景（深色顶栏上非常刺眼），
-   改为圆角选中框：白色 8% 透明度 + 白字，保持深色质感。 */
+/* 选中/悬停框：居中的小胶囊（不撑满上下），替代原来的整行圆角框 */
+.top-menu.el-menu--horizontal > .el-menu-item::before,
+.top-menu.el-menu--horizontal > .el-submenu .el-submenu__title::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 38px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 0;
+}
+
+/* 文字浮在胶囊之上 */
+.top-menu.el-menu--horizontal > .el-menu-item > *,
+.top-menu.el-menu--horizontal > .el-submenu .el-submenu__title > * {
+  position: relative;
+  z-index: 1;
+}
+
 .top-menu.el-menu--horizontal > .el-menu-item:hover,
 .top-menu.el-menu--horizontal > .el-submenu .el-submenu__title:hover {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-bottom-color: transparent;
+  background-color: transparent;
 }
 
-/* 当前菜单项：圆角选中框（浅绿底，替代底部条） */
+.top-menu.el-menu--horizontal > .el-menu-item:hover::before,
+.top-menu.el-menu--horizontal > .el-submenu .el-submenu__title:hover::before {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 当前菜单项：浅绿胶囊 */
 .top-menu.el-menu--horizontal > .el-menu-item.is-active {
   border-bottom: 0;
   color: #ffffff;
+  background-color: transparent;
+}
+
+.top-menu.el-menu--horizontal > .el-menu-item.is-active::before {
   background-color: rgba(216, 240, 227, 0.18);
   box-shadow: inset 0 0 0 1px rgba(216, 240, 227, 0.28);
 }
