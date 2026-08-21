@@ -111,11 +111,11 @@ export default {
           to: "/basic/unit",
         },
         {
-          name: "销售单",
-          desc: "冰淇淋送货单录入",
+          name: "业务录入",
+          desc: "销售单与进货单统一管理",
           icon: "el-icon-document",
           bg: "linear-gradient(135deg, #0f7a58, #0b6e50)",
-          to: "/entry/sale",
+          to: "/entry/orders",
         },
         {
           name: "数据查询",

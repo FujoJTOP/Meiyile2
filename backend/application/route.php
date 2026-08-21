@@ -87,6 +87,10 @@ Route::post('/api/purchase-orders', 'index/PurchaseOrder/save');
 Route::post('/purchase-orders', 'index/PurchaseOrder/save');
 Route::delete('/api/purchase-orders/:id', 'index/PurchaseOrder/delete', array(), array('id' => '\d+'));
 Route::delete('/purchase-orders/:id', 'index/PurchaseOrder/delete', array(), array('id' => '\d+'));
+
+// Business entry: unified order list (all document types, with type filter).
+Route::get('/api/entry-orders', 'index/EntryOrder/index');
+Route::get('/entry-orders', 'index/EntryOrder/index');
 Route::get('/units', 'index/Unit/index');
 Route::post('/units', 'index/Unit/save');
 Route::put('/units/:id', 'index/Unit/update', array(), array('id' => '\d+'));

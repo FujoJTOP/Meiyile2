@@ -3,8 +3,10 @@
     <div class="page-heading">
       <div>
         <span class="page-kicker">BUSINESS ENTRY</span>
-        <h1>销售单</h1>
-        <p>冰淇淋送货单。购买单位选定后，明细单价按单位的适用价格自动取价。</p>
+        <h1>业务录入</h1>
+        <p>
+          所有类型的单据统一管理。录单完成后回到这里，可按单据类型筛选查看。
+        </p>
       </div>
       <el-button type="primary" icon="el-icon-plus" @click="openTypePicker">
         新增单据
@@ -13,10 +15,22 @@
 
     <el-card shadow="never" class="filter-card">
       <el-form inline @submit.native.prevent="handleSearch">
+        <el-form-item label="单据类型">
+          <el-select
+            v-model="filters.type"
+            placeholder="全部类型"
+            clearable
+            style="width: 140px"
+            @change="handleSearch"
+          >
+            <el-option label="销售单" value="sale"></el-option>
+            <el-option label="进货单" value="purchase"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="关键词">
           <el-input
             v-model="filters.keyword"
-            placeholder="单据编号 / 购买单位 / 经手人"
+            placeholder="单据编号 / 往来单位 / 经手人"
             clearable
             prefix-icon="el-icon-search"
             style="width: 220px"
@@ -48,21 +62,31 @@
         <el-table-column label="行号" width="64" align="center">
           <template slot-scope="scope">{{ rowIndex(scope.$index) }}</template>
         </el-table-column>
+        <el-table-column label="单据类型" width="110" align="center">
+          <template slot-scope="scope">
+            <span class="doc-tag" :class="`doc-tag-${scope.row.type}`">
+              {{ scope.row.type_name }}
+            </span>
+          </template>
+        </el-table-column>
         <el-table-column
           label="单据编号"
           prop="order_no"
-          width="180"
+          width="190"
         ></el-table-column>
         <el-table-column
           label="录单日期"
           prop="order_date"
           width="110"
         ></el-table-column>
-        <el-table-column
-          label="购买单位"
-          prop="customer_name"
-          min-width="180"
-        ></el-table-column>
+        <el-table-column label="往来单位" min-width="180">
+          <template slot-scope="scope">
+            <div class="party-cell">
+              <span class="party-name">{{ scope.row.party_name || "—" }}</span>
+              <span class="party-role">{{ scope.row.party_role }}</span>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column
           label="经手人"
           prop="handler"
@@ -73,7 +97,7 @@
             formatNum(scope.row.total_amount)
           }}</template>
         </el-table-column>
-        <el-table-column label="应收" width="100" align="right">
+        <el-table-column label="应收 / 应付" width="110" align="right">
           <template slot-scope="scope">{{
             formatNum(scope.row.payable_amount)
           }}</template>
@@ -112,7 +136,7 @@
       </el-table>
 
       <div class="table-footer">
-        <span class="table-total">共 {{ total }} 张销售单</span>
+        <span class="table-total">共 {{ total }} 张单据</span>
         <el-pagination
           background
           layout="prev, pager, next, sizes, total"
@@ -132,15 +156,18 @@
 </template>
 
 <script>
-import { deleteSaleOrder, fetchSaleOrders } from "../../api/saleOrder";
+import { fetchEntryOrders } from "../../api/entryOrder";
+import { deleteSaleOrder } from "../../api/saleOrder";
+import { deletePurchaseOrder } from "../../api/purchaseOrder";
 import DocumentTypePicker from "../../components/DocumentTypePicker.vue";
 
 export default {
   components: { DocumentTypePicker },
-  name: "SaleOrderList",
+  name: "EntryList",
   data() {
     return {
       filters: {
+        type: "",
         keyword: "",
       },
       dateRange: null,
@@ -162,6 +189,9 @@ export default {
           page: this.page,
           pageSize: this.pageSize,
         };
+        if (this.filters.type) {
+          params.type = this.filters.type;
+        }
         if (this.filters.keyword) {
           params.keyword = this.filters.keyword;
         }
@@ -169,11 +199,11 @@ export default {
           params.from = this.dateRange[0];
           params.to = this.dateRange[1];
         }
-        const data = await fetchSaleOrders(params);
+        const data = await fetchEntryOrders(params);
         this.items = data.items || [];
         this.total = data.total || 0;
       } catch (error) {
-        this.$message.error(error.message || "获取销售单失败");
+        this.$message.error(error.message || "获取单据失败");
       } finally {
         this.loading = false;
       }
@@ -183,6 +213,7 @@ export default {
       this.fetchList();
     },
     resetFilters() {
+      this.filters.type = "";
       this.filters.keyword = "";
       this.dateRange = null;
       this.handleSearch();
@@ -215,11 +246,20 @@ export default {
       this.$message.info(`单据类型「${type}」暂未开放，敬请期待`);
     },
     goEdit(row) {
-      this.$router.push({ name: "SaleOrderCreate", query: { id: row.id } });
+      if (row.type === "sale") {
+        this.$router.push({ name: "SaleOrderCreate", query: { id: row.id } });
+        return;
+      }
+      if (row.type === "purchase") {
+        this.$router.push({
+          name: "PurchaseOrderCreate",
+          query: { id: row.id },
+        });
+      }
     },
     async handleDelete(row) {
       const confirmed = await this.$confirm(
-        `确定删除销售单「${row.order_no}」吗？`,
+        `确定删除${row.type_name}「${row.order_no}」吗？`,
         "删除确认",
         { type: "warning" }
       ).catch(() => false);
@@ -227,8 +267,12 @@ export default {
         return;
       }
       try {
-        await deleteSaleOrder(row.id);
-        this.$message.success("已删除销售单");
+        if (row.type === "sale") {
+          await deleteSaleOrder(row.id);
+        } else if (row.type === "purchase") {
+          await deletePurchaseOrder(row.id);
+        }
+        this.$message.success(`已删除${row.type_name}`);
         if (this.items.length === 1 && this.page > 1) {
           this.page -= 1;
         }

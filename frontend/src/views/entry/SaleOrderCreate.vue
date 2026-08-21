@@ -453,7 +453,7 @@ export default {
         };
         await createSaleOrder(payload);
         this.$message.success("已保存销售单");
-        this.$router.replace({ name: "SaleOrderList" });
+        this.$router.replace({ name: "EntryList" });
       } catch (error) {
         this.$message.error(error.message || "保存失败");
       } finally {
@@ -461,7 +461,7 @@ export default {
       }
     },
     goBack() {
-      this.$router.push({ name: "SaleOrderList" });
+      this.$router.push({ name: "EntryList" });
     },
     formatNum(value) {
       if (value === null || value === undefined || value === "") {

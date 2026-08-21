@@ -26,7 +26,7 @@
         <el-menu-item index="/home">
           <span>首页</span>
         </el-menu-item>
-        <el-menu-item index="/entry/sale">
+        <el-menu-item index="/entry/orders">
           <span>业务录入</span>
         </el-menu-item>
         <el-menu-item index="/query">

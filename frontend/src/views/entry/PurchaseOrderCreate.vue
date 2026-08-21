@@ -455,7 +455,7 @@ export default {
         };
         await createPurchaseOrder(payload);
         this.$message.success("已保存进货单");
-        this.$router.replace({ name: "PurchaseOrderList" });
+        this.$router.replace({ name: "EntryList" });
       } catch (error) {
         this.$message.error(error.message || "保存失败");
       } finally {
@@ -463,7 +463,7 @@ export default {
       }
     },
     goBack() {
-      this.$router.push({ name: "PurchaseOrderList" });
+      this.$router.push({ name: "EntryList" });
     },
     formatNum(value) {
       if (value === null || value === undefined || value === "") return "0";

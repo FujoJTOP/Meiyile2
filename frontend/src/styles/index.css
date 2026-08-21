@@ -588,6 +588,54 @@ a {
   color: #a04040;
 }
 
+/* 单据类型标签（业务录入统一列表） */
+.doc-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.doc-tag-sale {
+  color: #0e5c42;
+  background: #e3f3ec;
+  border: 1px solid #b7e0ce;
+}
+
+.doc-tag-purchase {
+  color: #8a5a00;
+  background: #fdf3e0;
+  border: 1px solid #f2d9ab;
+}
+
+/* 往来单位单元格 */
+.party-cell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.party-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #24332d;
+  font-weight: 600;
+}
+
+.party-role {
+  color: #98a8a1;
+  font-size: 11.5px;
+}
+
 .form-section-title {
   margin: 6px 0 16px;
   padding-left: 10px;

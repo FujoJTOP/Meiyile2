@@ -3,9 +3,8 @@ import Router from "vue-router";
 
 import AppLayout from "../layouts/AppLayout.vue";
 import HomeView from "../views/Home.vue";
-import SaleOrderList from "../views/entry/SaleOrderList.vue";
+import EntryList from "../views/entry/EntryList.vue";
 import SaleOrderCreate from "../views/entry/SaleOrderCreate.vue";
-import PurchaseOrderList from "../views/entry/PurchaseOrderList.vue";
 import PurchaseOrderCreate from "../views/entry/PurchaseOrderCreate.vue";
 import QueryHome from "../views/query/QueryHome.vue";
 import ProductList from "../views/basic/ProductList.vue";
@@ -46,13 +45,21 @@ const router = new Router({
           },
         },
         {
-          path: "/entry/sale",
-          name: "SaleOrderList",
-          component: SaleOrderList,
+          path: "/entry/orders",
+          name: "EntryList",
+          component: EntryList,
           meta: {
             requiresAuth: true,
-            title: "销售单",
+            title: "业务录入",
           },
+        },
+        {
+          path: "/entry/sale",
+          redirect: "/entry/orders",
+        },
+        {
+          path: "/entry/purchase",
+          redirect: "/entry/orders",
         },
         {
           path: "/entry/sale/new",
@@ -61,15 +68,6 @@ const router = new Router({
           meta: {
             requiresAuth: true,
             title: "新增销售单",
-          },
-        },
-        {
-          path: "/entry/purchase",
-          name: "PurchaseOrderList",
-          component: PurchaseOrderList,
-          meta: {
-            requiresAuth: true,
-            title: "进货单",
           },
         },
         {
