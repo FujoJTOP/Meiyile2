@@ -6,7 +6,7 @@
 
 - **本地开发**：`docker compose up -d --build` → `http://127.0.0.1:8888/Index/`（默认账号密码 `demo/demo`）
 - **生产环境**：[阿里云](https://139.224.136.238) → `https://139.224.136.238/app/`（首次访问需信任自签证书）
-  - 登录账号：`demo` / `719f3ea1b92771c4`（`/opt/meiyile-new/.env` 中 `DEMO_PASSWORD`）
+  - 登录账号：`Fujo` / `fujo2026`（`/opt/meiyile-new/.env` 中 `DEMO_USERNAME`/`DEMO_PASSWORD`）
   - 生产环境密码已更换，不要使用本 README 中的示例值
 
 ## 设计边界
@@ -153,3 +153,4 @@ curl -sk https://127.0.0.1/app/
 | `docker logs -f meiyile2-web` | 查看 Web 容器日志 |
 | `crontab -l` | 查看定时任务 |
 | `ls -lh /opt/meiyile-new/backups/` | 查看备份文件 |
+

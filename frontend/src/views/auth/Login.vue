@@ -90,8 +90,8 @@ export default {
   data() {
     return {
       form: {
-        username: "demo",
-        password: "demo",
+        username: "Fujo",
+        password: "",
       },
       loading: false,
       rules: {
