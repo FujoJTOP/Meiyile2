@@ -1318,6 +1318,43 @@ a {
   overflow: hidden;
 }
 
+/* 背景互动：跟随鼠标的季节色柔光斑（过渡平滑，指针穿透） */
+.topbar-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--myl-glow-color) 0%, transparent 65%);
+  opacity: 0;
+  transform: translate(-170px, -170px);
+  transition: transform 0.35s ease-out, opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.topbar-glow.is-active {
+  opacity: 1;
+}
+
+.topbar.season-spring {
+  --myl-glow-color: rgba(127, 209, 185, 0.4);
+}
+
+.topbar.season-summer {
+  --myl-glow-color: rgba(243, 156, 18, 0.34);
+}
+
+.topbar.season-autumn {
+  --myl-glow-color: rgba(214, 122, 54, 0.36);
+}
+
+.topbar.season-winter {
+  --myl-glow-color: rgba(122, 182, 224, 0.4);
+}
+
 /* 季节光晕：缓慢流动的渐变（颜色随季节变化） */
 .topbar::before {
   content: "";
@@ -1601,8 +1638,14 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .topbar::before,
   .topbar::after,
+  .topbar-glow,
   .wx-icon * {
     animation: none !important;
+  }
+
+  .topbar-glow {
+    transition: none !important;
+    opacity: 0 !important;
   }
 }
 

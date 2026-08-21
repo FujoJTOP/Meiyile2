@@ -1,6 +1,14 @@
 <template>
   <el-container class="app-layout">
-    <el-header class="topbar" height="64px" :class="`season-${season}`">
+    <el-header
+      class="topbar"
+      height="64px"
+      :class="`season-${season}`"
+      ref="topbar"
+      @mousemove.native="onTopbarMove"
+      @mouseleave.native="onTopbarLeave"
+    >
+      <div class="topbar-glow" ref="glow"></div>
       <div class="brand">
         <div class="brand-mark">美</div>
         <div class="brand-copy">
@@ -121,6 +129,24 @@ export default {
     this.fetchWeather();
   },
   methods: {
+    // 顶栏背景互动：季节色光斑平滑跟随鼠标（transition 平滑 + 减少动效时禁用）
+    onTopbarMove(event) {
+      const glow = this.$refs.glow;
+      if (!glow || !event.currentTarget) {
+        return;
+      }
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = event.clientX - rect.left - 170;
+      const y = event.clientY - rect.top - 170;
+      glow.style.transform = `translate(${x}px, ${y}px)`;
+      glow.classList.add("is-active");
+    },
+    onTopbarLeave() {
+      const glow = this.$refs.glow;
+      if (glow) {
+        glow.classList.remove("is-active");
+      }
+    },
     async fetchWeather() {
       // 优先浏览器坐标（更贴近用户所在位置），失败降级为服务器 IP 定位
       const byGeo = () =>
