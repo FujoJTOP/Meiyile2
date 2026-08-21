@@ -57,23 +57,46 @@
         </template>
       </div>
 
-      <el-dropdown trigger="click" @command="handleCommand">
-        <button type="button" class="user-menu">
-          <el-avatar :size="30">{{ avatarText }}</el-avatar>
-          <span class="user-name">{{ displayName }}</span>
-          <i class="el-icon-arrow-down"></i>
+      <div class="topbar-user">
+        <button
+          type="button"
+          class="user-setting"
+          title="设置"
+          aria-label="设置"
+          @click="openSettings"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path
+              d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"
+            ></path>
+          </svg>
         </button>
-        <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item command="settings">
-            <i class="el-icon-setting"></i>
-            设置
-          </el-dropdown-item>
-          <el-dropdown-item command="logout" divided>
-            <i class="el-icon-switch-button"></i>
-            退出登录
-          </el-dropdown-item>
-        </el-dropdown-menu>
-      </el-dropdown>
+
+        <el-dropdown trigger="click" @command="handleCommand">
+          <button type="button" class="user-menu">
+            <el-avatar :size="30">{{ avatarText }}</el-avatar>
+            <span class="user-name">{{ displayName }}</span>
+            <i class="el-icon-arrow-down"></i>
+          </button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item command="logout">
+              <i class="el-icon-switch-button"></i>
+              退出登录
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+      </div>
     </el-header>
 
     <el-main class="app-content">
@@ -101,6 +124,20 @@ const SEASONS = {
   1: "winter",
   2: "winter",
 };
+
+// 与登录启动弹窗一致的「待开发」提示
+const SETTINGS_NOTICE_HTML = [
+  '<div class="dev-notice">',
+  '  <svg class="dev-notice-icon" viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+  '    <circle cx="12" cy="12" r="3.4"></circle>',
+  '    <path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6"></path>',
+  '    <path d="M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M19.4 4.6l-1.9 1.9M6.5 17.5l-1.9 1.9"></path>',
+  '    <circle cx="12" cy="12" r="6.6" stroke-dasharray="6 4.5"></circle>',
+  "  </svg>",
+  '  <p class="dev-notice-title">功能待开发</p>',
+  '  <p class="dev-notice-note">设置功能正在建设中，敬请期待后续版本。</p>',
+  "</div>",
+].join("");
 
 export default {
   name: "AppLayout",
@@ -184,15 +221,17 @@ export default {
         // 天气不可用时保持季节氛围，不打扰用户
       }
     },
+    openSettings() {
+      this.$alert(SETTINGS_NOTICE_HTML, "设置", {
+        dangerouslyUseHTMLString: true,
+        confirmButtonText: "我知道了",
+        customClass: "dev-notice-box",
+        showClose: false,
+        closeOnClickModal: false,
+        closeOnPressEscape: false,
+      });
+    },
     async handleCommand(command) {
-      if (command === "settings") {
-        this.$message({
-          message: "功能待开发，敬请期待",
-          type: "info",
-          duration: 2000,
-        });
-        return;
-      }
       if (command !== "logout") {
         return;
       }
