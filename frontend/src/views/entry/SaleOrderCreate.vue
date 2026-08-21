@@ -15,8 +15,20 @@
     </div>
 
     <el-card shadow="never" class="sale-head">
-      <el-form :model="form" label-position="top" inline class="sale-head-form">
-        <el-form-item label="录单日期">
+      <div class="sale-no-bar">
+        <span class="sale-no-label">单据编号</span>
+        <span class="sale-no-value">{{ previewNo || "—" }}</span>
+        <span class="sale-no-date">录单日期：{{ form.order_date }}</span>
+      </div>
+      <el-form
+        ref="saleForm"
+        :model="form"
+        :rules="rules"
+        label-position="top"
+        inline
+        class="sale-head-form"
+      >
+        <el-form-item label="录单日期" prop="order_date">
           <el-date-picker
             v-model="form.order_date"
             type="date"
@@ -24,7 +36,7 @@
             style="width: 150px"
           ></el-date-picker>
         </el-form-item>
-        <el-form-item label="购买单位">
+        <el-form-item label="购买单位" prop="customer_id">
           <el-select
             v-model="form.customer_id"
             filterable
@@ -97,7 +109,7 @@
         <span class="sale-table-count">共 {{ items.length }} 项</span>
       </div>
 
-      <el-table :data="items" stripe>
+      <el-table :data="items" stripe max-height="420">
         <el-table-column label="行号" width="60" align="center">
           <template slot-scope="scope">{{ scope.$index + 1 }}</template>
         </el-table-column>
@@ -205,7 +217,11 @@
 </template>
 
 <script>
-import { fetchSaleOrderDetail, createSaleOrder } from "../../api/saleOrder";
+import {
+  createSaleOrder,
+  fetchSaleOrderDetail,
+  fetchSaleOrderNextNo,
+} from "../../api/saleOrder";
 import { fetchUnits } from "../../api/unit";
 import ProductPicker from "../../components/ProductPicker.vue";
 
@@ -218,8 +234,14 @@ export default {
       saving: false,
       customerOptions: [],
       customerMap: {},
+      previewNo: "",
       form: this.emptyForm(),
       items: [],
+      rules: {
+        customer_id: [
+          { required: true, message: "请选择购买单位", trigger: "change" },
+        ],
+      },
     };
   },
   computed: {
@@ -244,6 +266,7 @@ export default {
   },
   created() {
     this.fetchCustomers();
+    this.initDefaults();
     const id = this.$route.query.id;
     if (id) {
       this.editingId = Number(id);
@@ -251,6 +274,30 @@ export default {
     }
   },
   methods: {
+    // 初始化默认值：今天日期、当前经手人，并预览单据编号
+    initDefaults() {
+      const today = this.todayStr();
+      this.form.order_date = today;
+      this.form.receive_date = today;
+      this.form.handler = this.$store.getters["auth/displayName"] || "";
+      this.fetchPreviewNo(today);
+    },
+    todayStr() {
+      const d = new Date();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    },
+    async fetchPreviewNo(date) {
+      try {
+        const data = await fetchSaleOrderNextNo(date);
+        if (data && data.order_no) {
+          this.previewNo = data.order_no;
+        }
+      } catch (error) {
+        // 编号预览失败不影响录单
+      }
+    },
     emptyForm() {
       return {
         order_date: "",
@@ -382,8 +429,9 @@ export default {
       this.items.splice(index, 1);
     },
     async handleSave() {
-      if (!this.form.customer_id) {
-        this.$message.error("请选择购买单位");
+      const valid = await this.$refs.saleForm.validate().catch(() => false);
+      if (!valid) {
+        this.$message.error("请完善单据必填信息");
         return;
       }
       if (this.items.length === 0) {

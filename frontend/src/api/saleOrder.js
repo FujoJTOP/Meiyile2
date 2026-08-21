@@ -6,6 +6,12 @@ export function fetchSaleOrders(params, config = {}) {
   );
 }
 
+export function fetchSaleOrderNextNo(date, config = {}) {
+  return get("/sale-orders/next-no", { date }, config).then((response) =>
+    unwrapApiData(response)
+  );
+}
+
 export function fetchSaleOrderDetail(id, config = {}) {
   return get(`/sale-orders/${id}`, null, config).then((response) =>
     unwrapApiData(response)

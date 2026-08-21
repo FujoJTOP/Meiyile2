@@ -64,6 +64,31 @@ class SaleOrder extends ApiController
     }
 
     /**
+     * GET /api/sale-orders/next-no?date=.. 预览下一个单据编号（录入页显示）。
+     *
+     * @return mixed
+     */
+    public function nextNo()
+    {
+        $authError = $this->authFailure();
+        if ($authError !== null) {
+            return $authError;
+        }
+
+        $date = (string)$this->input('date', date('Y-m-d'));
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            $date = date('Y-m-d');
+        }
+
+        return $this->ok(
+            array(
+                'order_no' => $this->nextOrderNo($date),
+                'date' => $date,
+            )
+        );
+    }
+
+    /**
      * GET /api/sale-orders/:id 单据详情（含明细）。
      *
      * @param int $id

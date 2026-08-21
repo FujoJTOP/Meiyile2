@@ -59,6 +59,8 @@ Route::get('/api/notice/latest', 'index/Notice/latest');
 // Business entry: sale orders (sales/delivery notes).
 // 注意：ThinkPHP 5.0 路由按注册顺序前缀匹配，带 :id 的规则必须放在无参数规则之前，
 // 否则 /sale-orders/2 会被 /sale-orders（index）先匹配。
+Route::get('/api/sale-orders/next-no', 'index/SaleOrder/nextNo');
+Route::get('/sale-orders/next-no', 'index/SaleOrder/nextNo');
 Route::get('/api/sale-orders/:id', 'index/SaleOrder/detail', array(), array('id' => '\d+'));
 Route::get('/sale-orders/:id', 'index/SaleOrder/detail', array(), array('id' => '\d+'));
 Route::get('/api/sale-orders', 'index/SaleOrder/index');
