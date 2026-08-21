@@ -5,6 +5,7 @@ import AppLayout from "../layouts/AppLayout.vue";
 import EntryHome from "../views/entry/EntryHome.vue";
 import QueryHome from "../views/query/QueryHome.vue";
 import ProductList from "../views/basic/ProductList.vue";
+import UnitList from "../views/basic/UnitList.vue";
 import Login from "../views/auth/Login.vue";
 import NotFound from "../views/NotFound.vue";
 import store from "../store";
@@ -56,6 +57,15 @@ const router = new Router({
           meta: {
             requiresAuth: true,
             title: "商品信息",
+          },
+        },
+        {
+          path: "/basic/unit",
+          name: "UnitList",
+          component: UnitList,
+          meta: {
+            requiresAuth: true,
+            title: "单位信息",
           },
         },
       ],

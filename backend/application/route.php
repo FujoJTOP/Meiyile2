@@ -44,3 +44,24 @@ Route::get('/api/product-categories', 'index/ProductCategory/index');
 Route::post('/api/product-categories', 'index/ProductCategory/save');
 Route::put('/api/product-categories/:id', 'index/ProductCategory/update', array(), array('id' => '\d+'));
 Route::delete('/api/product-categories/:id', 'index/ProductCategory/delete', array(), array('id' => '\d+'));
+
+// Basic information: units (customers/suppliers) and their applicable price.
+Route::get('/api/price-types', 'index/Unit/priceTypes');
+Route::get('/units', 'index/Unit/index');
+Route::post('/units', 'index/Unit/save');
+Route::put('/units/:id', 'index/Unit/update', array(), array('id' => '\d+'));
+Route::delete('/units/:id', 'index/Unit/delete', array(), array('id' => '\d+'));
+Route::get('/api/units', 'index/Unit/index');
+Route::post('/api/units', 'index/Unit/save');
+Route::put('/api/units/:id', 'index/Unit/update', array(), array('id' => '\d+'));
+Route::delete('/api/units/:id', 'index/Unit/delete', array(), array('id' => '\d+'));
+
+// Basic information: unit categories (file-manager style tree).
+Route::get('/unit-categories', 'index/UnitCategory/index');
+Route::post('/unit-categories', 'index/UnitCategory/save');
+Route::put('/unit-categories/:id', 'index/UnitCategory/update', array(), array('id' => '\d+'));
+Route::delete('/unit-categories/:id', 'index/UnitCategory/delete', array(), array('id' => '\d+'));
+Route::get('/api/unit-categories', 'index/UnitCategory/index');
+Route::post('/api/unit-categories', 'index/UnitCategory/save');
+Route::put('/api/unit-categories/:id', 'index/UnitCategory/update', array(), array('id' => '\d+'));
+Route::delete('/api/unit-categories/:id', 'index/UnitCategory/delete', array(), array('id' => '\d+'));

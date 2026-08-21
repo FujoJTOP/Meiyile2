@@ -29,6 +29,9 @@
           <el-menu-item index="/basic/product">
             <span>商品信息</span>
           </el-menu-item>
+          <el-menu-item index="/basic/unit">
+            <span>单位信息</span>
+          </el-menu-item>
         </el-submenu>
       </el-menu>
 

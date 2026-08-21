@@ -150,3 +150,28 @@ function api_unauthorized($msg = '用户未登录', $data = null, $status = 200)
 {
     return \app\common\ApiResponse::unauthorized($msg, $data, $status);
 }
+
+/**
+ * 适用价格类型：键为 myl_product 的价格字段名，值是界面显示名。
+ *
+ * 单位信息的「适用价格」与商品信息的价格体系共用这一份定义：业务方
+ * （如后续的销售单）拿到单位的 price_type 后，直接取商品行上同名字段
+ * 的价格即可。参考成本/最近折后进价属于成本口径，不参与对外售价选择。
+ *
+ * @return array<string,string>
+ */
+function app_apply_price_types()
+{
+    return array(
+        'retail_price' => '零售价',
+        'transfer_price' => '调拨价',
+        'counter_price' => '上柜价',
+        'member_price' => '会员价',
+        'delivery_price' => '配送价',
+        'min_price' => '最低售价',
+        'factory_price_xd' => '出厂价（雪帝）',
+        'second_station_price_xd' => '二级站价（雪帝）',
+        'factory_price' => '出厂价',
+        'fresh_price' => '鲜果价',
+    );
+}
