@@ -1,4 +1,5 @@
 -- 商品信息表（字段与第一版 ERP 导出的《商品信息表》一致）
+SET NAMES utf8mb4;
 -- 导入时必须指定 utf8mb4，否则中文会被双重编码：
 --   mysql --default-character-set=utf8mb4 ... < 001_create_product.sql
 CREATE TABLE IF NOT EXISTS `myl_product` (

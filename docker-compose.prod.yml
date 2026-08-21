@@ -1,0 +1,78 @@
+# 美怡乐新平台生产编排（阿里云 80/443 直连，与第一版同机）
+# 用法：cp .env.prod.example .env 填强随机值；docker compose -f docker-compose.prod.yml up -d --build
+name: meiyile2
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: meiyile2-db
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 512
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-meiyile}
+      MYSQL_USER: ${MYSQL_USER:-meiyile}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      # 数据库只绑本机回环，不对外
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - meiyile2-dbdata:/var/lib/mysql
+      - ./docs/sql/001_create_product.sql:/docker-entrypoint-initdb.d/001_create_product.sql:ro
+      - ./docs/sql/002_create_product_category.sql:/docker-entrypoint-initdb.d/002_create_product_category.sql:ro
+    command: ["mysqld", "--local-infile=OFF"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: meiyile2-web
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 256
+    working_dir: /var/www/app
+    environment:
+      APP_NAME: meiyile-api
+      APP_VERSION: 0.1.0
+      APP_ENV: production
+      APP_DEBUG: 0
+      APP_TIMEZONE: Asia/Shanghai
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-meiyile}
+      DB_USER: ${MYSQL_USER:-meiyile}
+      DB_PASS: ${MYSQL_PASSWORD}
+      DB_PREFIX: myl_
+      SESSION_NAME: MEIYILE2SESSID
+      SESSION_SECURE: 1
+      SESSION_SAMESITE: Lax
+      ALLOW_DEMO_LOGIN: ${ALLOW_DEMO_LOGIN:-1}
+      DEMO_USERNAME: ${DEMO_USERNAME:-demo}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      HEALTH_CHECK_DB: 0
+      RUNTIME_PATH: /tmp/meiyile-runtime
+    volumes:
+      - ./docker/apache/meiyile-prod.conf:/etc/apache2/sites-available/000-default.conf:ro
+      - meiyile-tls:/run/meiyile-tls:ro
+      - meiyile2-runtime:/tmp/meiyile-runtime
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  meiyile2-dbdata:
+  meiyile2-runtime:
+  meiyile-tls:
+    # 复用第一版的自签名证书卷（证书对应本机 IP）
+    external: true

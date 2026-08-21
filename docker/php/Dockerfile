@@ -14,7 +14,7 @@ RUN composer install \
 FROM php:7.4-apache
 
 RUN docker-php-ext-install pdo_mysql \
-    && a2enmod headers rewrite
+    && a2enmod headers rewrite ssl
 
 WORKDIR /var/www/app
 

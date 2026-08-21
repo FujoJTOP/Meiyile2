@@ -1,4 +1,5 @@
 -- 商品分类表：文件管理器式的树形结构，参照第一版 ERP 的商品分类。
+SET NAMES utf8mb4;
 -- 导入时必须指定 utf8mb4：
 --   mysql --default-character-set=utf8mb4 ... < 002_create_product_category.sql
 CREATE TABLE IF NOT EXISTS `myl_product_category` (
@@ -39,3 +40,7 @@ INSERT INTO `myl_product_category` (`id`, `parent_id`, `code`, `name`, `sort`) V
   (15, 1, 'C40', '南派兔', 8),
   (16, 1, 'C48', '杨荣喜', 9),
   (17, 1, 'C52', '甜薯食品', 10);
+
+-- 按零售价把商品归入美怡乐下的价格段分类
+UPDATE `myl_product` SET category_id = 4 WHERE retail_price >= 2 AND retail_price <= 3.5;
+UPDATE `myl_product` SET category_id = 5 WHERE retail_price > 3.5;
