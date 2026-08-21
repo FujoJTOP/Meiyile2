@@ -4,13 +4,97 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b6e50" />
+    <meta name="theme-color" content="#18392b" />
     <title><%= htmlWebpackPlugin.options.title %></title>
+    <style>
+      /* 首屏启动画面：JS 尚未执行时的品牌过渡，Vue 挂载后由 App.vue 淡出移除 */
+      #boot-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #18392b;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #boot-screen.boot-leave {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .boot-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: #d8f0e3;
+        color: #18392b;
+        font-size: 32px;
+        font-weight: 800;
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      .boot-title {
+        margin-top: 18px;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      .boot-sub {
+        margin-top: 6px;
+        color: #8fb3a3;
+        font-size: 12px;
+        letter-spacing: 0.3em;
+      }
+      .boot-bar {
+        margin-top: 26px;
+        width: 132px;
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+      }
+      .boot-bar i {
+        display: block;
+        width: 46%;
+        height: 100%;
+        border-radius: 2px;
+        background: #d8f0e3;
+        animation: boot-slide 1.2s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.07);
+        }
+      }
+      @keyframes boot-slide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(240%);
+        }
+      }
+    </style>
   </head>
   <body>
     <noscript>
       <strong>美怡乐管理平台需要启用 JavaScript 才能运行。</strong>
     </noscript>
+    <div id="boot-screen">
+      <div class="boot-mark">美</div>
+      <div class="boot-title">美怡乐</div>
+      <div class="boot-sub">管理平台</div>
+      <div class="boot-bar"><i></i></div>
+    </div>
     <div id="app"></div>
   </body>
 </html>

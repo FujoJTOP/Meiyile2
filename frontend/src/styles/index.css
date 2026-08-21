@@ -87,6 +87,36 @@ a {
   min-height: 100%;
 }
 
+/* 应用整体淡入（衔接启动屏淡出） */
+.app-fade-in {
+  animation: app-fade 0.4s ease-out both;
+}
+
+@keyframes app-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 路由切换过渡：轻淡入 + 轻微上移，页面切换不生硬 */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.page-fade-enter {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
 .topbar {
   display: flex;
   align-items: center;
