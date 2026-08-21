@@ -1432,8 +1432,8 @@ a {
   }
 }
 
-/* 顶栏内容浮在氛围层之上 */
-.topbar > * {
+/* 顶栏内容浮在氛围层之上（排除背景光斑，光斑保持 absolute 定位不参与布局） */
+.topbar > *:not(.topbar-glow) {
   position: relative;
   z-index: 1;
 }
