@@ -73,6 +73,18 @@ Route::post('/api/sale-orders', 'index/SaleOrder/save');
 Route::post('/sale-orders', 'index/SaleOrder/save');
 Route::delete('/api/sale-orders/:id', 'index/SaleOrder/delete', array(), array('id' => '\d+'));
 Route::delete('/sale-orders/:id', 'index/SaleOrder/delete', array(), array('id' => '\d+'));
+
+// Business entry: purchase orders (purchase/delivery notes).
+Route::get('/api/purchase-orders/next-no', 'index/PurchaseOrder/nextNo');
+Route::get('/purchase-orders/next-no', 'index/PurchaseOrder/nextNo');
+Route::get('/api/purchase-orders/:id', 'index/PurchaseOrder/detail', array(), array('id' => '\d+'));
+Route::get('/purchase-orders/:id', 'index/PurchaseOrder/detail', array(), array('id' => '\d+'));
+Route::get('/api/purchase-orders', 'index/PurchaseOrder/index');
+Route::get('/purchase-orders', 'index/PurchaseOrder/index');
+Route::post('/api/purchase-orders', 'index/PurchaseOrder/save');
+Route::post('/purchase-orders', 'index/PurchaseOrder/save');
+Route::delete('/api/purchase-orders/:id', 'index/PurchaseOrder/delete', array(), array('id' => '\d+'));
+Route::delete('/purchase-orders/:id', 'index/PurchaseOrder/delete', array(), array('id' => '\d+'));
 Route::get('/units', 'index/Unit/index');
 Route::post('/units', 'index/Unit/save');
 Route::put('/units/:id', 'index/Unit/update', array(), array('id' => '\d+'));

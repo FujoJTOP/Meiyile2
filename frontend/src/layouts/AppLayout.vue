@@ -31,6 +31,9 @@
           <el-menu-item index="/entry/sale">
             <span>销售单</span>
           </el-menu-item>
+          <el-menu-item index="/entry/purchase">
+            <span>进货单</span>
+          </el-menu-item>
         </el-submenu>
         <el-menu-item index="/query">
           <span>数据查询</span>

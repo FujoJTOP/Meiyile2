@@ -6,6 +6,8 @@ import HomeView from "../views/Home.vue";
 import EntryHome from "../views/entry/EntryHome.vue";
 import SaleOrderList from "../views/entry/SaleOrderList.vue";
 import SaleOrderCreate from "../views/entry/SaleOrderCreate.vue";
+import PurchaseOrderList from "../views/entry/PurchaseOrderList.vue";
+import PurchaseOrderCreate from "../views/entry/PurchaseOrderCreate.vue";
 import QueryHome from "../views/query/QueryHome.vue";
 import ProductList from "../views/basic/ProductList.vue";
 import UnitList from "../views/basic/UnitList.vue";
@@ -69,6 +71,24 @@ const router = new Router({
           meta: {
             requiresAuth: true,
             title: "新增销售单",
+          },
+        },
+        {
+          path: "/entry/purchase",
+          name: "PurchaseOrderList",
+          component: PurchaseOrderList,
+          meta: {
+            requiresAuth: true,
+            title: "进货单",
+          },
+        },
+        {
+          path: "/entry/purchase/new",
+          name: "PurchaseOrderCreate",
+          component: PurchaseOrderCreate,
+          meta: {
+            requiresAuth: true,
+            title: "新增进货单",
           },
         },
         {
