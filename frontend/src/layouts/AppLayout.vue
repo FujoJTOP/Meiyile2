@@ -106,7 +106,8 @@ export default {
       if (!this.weather) {
         return "季节天气";
       }
-      return `${this.weather.city} ${this.weather.desc || ""} ${this.weather.temp}°`;
+      const desc = this.weather.code_zh || this.weather.desc || "";
+      return `${this.weather.city} ${desc} ${this.weather.temp}°`.trim();
     },
   },
   created() {
