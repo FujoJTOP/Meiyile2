@@ -1,0 +1,29 @@
+{
+    "name": "meiyile/backend",
+    "description": "Meiyile management platform API foundation",
+    "type": "project",
+    "keywords": [
+        "thinkphp",
+        "api",
+        "meiyile"
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": ">=5.4.0",
+        "topthink/framework": "5.0.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "application"
+        }
+    },
+    "extra": {
+        "think-path": "thinkphp"
+    },
+    "config": {
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "topthink/think-installer": true
+        }
+    }
+}

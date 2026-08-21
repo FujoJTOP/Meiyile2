@@ -1,0 +1,9 @@
+/vendor/
+/thinkphp/
+/runtime/*
+!/runtime/.gitkeep
+.env
+.phpunit.result.cache
+.idea/
+.vscode/
+*.log

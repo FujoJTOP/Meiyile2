@@ -1,0 +1,62 @@
+name: meiyile
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-meiyile}
+      MYSQL_USER: ${MYSQL_USER:-meiyile}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-password}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: ["mysqld", "--local-infile=OFF"]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_NAME: meiyile-api
+      APP_VERSION: 0.1.0
+      APP_ENV: ${APP_ENV:-docker}
+      APP_DEBUG: ${APP_DEBUG:-0}
+      APP_TIMEZONE: Asia/Shanghai
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-meiyile}
+      DB_USER: ${MYSQL_USER:-meiyile}
+      DB_PASS: ${MYSQL_PASSWORD:-change-me}
+      DB_PREFIX: myl_
+      SESSION_NAME: MEIYILESESSID
+      SESSION_SECURE: 0
+      SESSION_SAMESITE: Lax
+      ALLOW_DEMO_LOGIN: ${ALLOW_DEMO_LOGIN:-1}
+      DEMO_USERNAME: ${DEMO_USERNAME:-demo}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo}
+      HEALTH_CHECK_DB: ${HEALTH_CHECK_DB:-0}
+      RUNTIME_PATH: /tmp/meiyile-runtime
+    ports:
+      - "127.0.0.1:${API_PORT:-8888}:80"
+    volumes:
+      - backend-runtime:/tmp/meiyile-runtime
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+  backend-runtime:
