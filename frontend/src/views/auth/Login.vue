@@ -53,14 +53,23 @@
         <ul class="login-notice-items">
           <li v-for="(item, index) in notice.items" :key="index">{{ item }}</li>
         </ul>
-        <el-button
-          v-if="isNewNotice"
-          type="text"
-          class="login-notice-ack"
-          @click="acknowledgeNotice"
-        >
-          我知道了
-        </el-button>
+        <div class="login-notice-actions">
+          <el-button
+            v-if="isNewNotice"
+            type="text"
+            class="login-notice-ack"
+            @click="acknowledgeNotice"
+          >
+            我知道了
+          </el-button>
+          <el-button
+            type="text"
+            class="login-notice-history"
+            @click="historyVisible = true"
+          >
+            查看历史版本
+          </el-button>
+        </div>
       </div>
     </section>
 
@@ -115,6 +124,8 @@
         <div class="login-card-foot">账号 Fujo · 环境账号模式</div>
       </div>
     </section>
+
+    <NoticeHistory :visible.sync="historyVisible" />
   </main>
 </template>
 
@@ -122,6 +133,7 @@
 import { landingRoute } from "../../router";
 import { getStorage, removeStorage, setStorage } from "../../utils/storage";
 import { fetchLatestNotice } from "../../api/notice";
+import NoticeHistory from "../../components/NoticeHistory.vue";
 
 const REMEMBER_KEY = "meiyile.remembered";
 const NOTICE_READ_KEY = "meiyile.notice_read";
@@ -148,6 +160,7 @@ function decodeCredential(value) {
 
 export default {
   name: "LoginView",
+  components: { NoticeHistory },
   data() {
     return {
       form: {
@@ -157,6 +170,7 @@ export default {
       rememberMe: false,
       loading: false,
       notice: null,
+      historyVisible: false,
       readVersion: getStorage(NOTICE_READ_KEY, ""),
       rules: {
         username: [{ required: true, message: "请输入账号", trigger: "blur" }],

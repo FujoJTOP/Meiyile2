@@ -55,6 +55,8 @@ Route::get('/api/weather', 'index/Weather/index');
 // Release notice (login page).
 Route::get('/notice/latest', 'index/Notice/latest');
 Route::get('/api/notice/latest', 'index/Notice/latest');
+Route::get('/notice/history', 'index/Notice/history');
+Route::get('/api/notice/history', 'index/Notice/history');
 
 // Home dashboard overview.
 Route::get('/dashboard', 'index/Dashboard/index');

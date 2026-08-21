@@ -5,3 +5,9 @@ export function fetchLatestNotice(config = {}) {
     unwrapApiData(response)
   );
 }
+
+export function fetchNoticeHistory(config = {}) {
+  return get("/notice/history", null, config).then((response) =>
+    unwrapApiData(response)
+  );
+}

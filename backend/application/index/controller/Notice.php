@@ -43,4 +43,37 @@ class Notice extends ApiController
             )
         );
     }
+
+    /**
+     * GET /api/notice/history 返回全部版本历史（新 -> 旧）。
+     *
+     * @return mixed
+     */
+    public function history()
+    {
+        $rows = Db::name('notice')
+            ->order('released_at', 'desc')
+            ->order('id', 'desc')
+            ->select();
+
+        $list = array();
+        foreach ($rows as $row) {
+            $items = array();
+            $content = json_decode((string)$row['content'], true);
+            if (is_array($content)) {
+                $items = array_values($content);
+            } elseif ($row['content'] !== '' && $row['content'] !== null) {
+                $items = array($row['content']);
+            }
+
+            $list[] = array(
+                'version' => $row['version'],
+                'title' => $row['title'],
+                'items' => $items,
+                'released_at' => $row['released_at'],
+            );
+        }
+
+        return $this->ok($list);
+    }
 }

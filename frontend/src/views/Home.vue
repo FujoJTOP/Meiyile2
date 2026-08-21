@@ -56,8 +56,19 @@
         <strong>{{ notice.title }}</strong>
         <span>{{ notice.released_at }} · 点击"我知道了"查看</span>
       </div>
-      <el-button type="text" @click="acknowledgeNotice">我知道了</el-button>
+      <el-button type="text" class="home-notice-ack" @click="acknowledgeNotice">
+        我知道了
+      </el-button>
+      <el-button
+        type="text"
+        class="home-notice-history"
+        @click="historyVisible = true"
+      >
+        查看历史版本
+      </el-button>
     </div>
+
+    <NoticeHistory :visible.sync="historyVisible" />
   </section>
 </template>
 
@@ -66,11 +77,13 @@ import { mapGetters } from "vuex";
 import { fetchDashboard } from "../api/dashboard";
 import { fetchLatestNotice } from "../api/notice";
 import { getStorage, setStorage } from "../utils/storage";
+import NoticeHistory from "../components/NoticeHistory.vue";
 
 const NOTICE_READ_KEY = "meiyile.notice_read";
 
 export default {
   name: "HomeView",
+  components: { NoticeHistory },
   data() {
     return {
       stats: {
@@ -81,6 +94,7 @@ export default {
         today_sale_amount: 0,
       },
       notice: null,
+      historyVisible: false,
       quickEntries: [
         {
           name: "商品信息",
