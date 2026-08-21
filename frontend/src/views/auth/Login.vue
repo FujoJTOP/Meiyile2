@@ -69,6 +69,9 @@
               placeholder="请输入密码"
             ></el-input>
           </el-form-item>
+          <el-form-item class="login-remember">
+            <el-checkbox v-model="rememberMe">记住账号密码（24 小时）</el-checkbox>
+          </el-form-item>
           <el-button
             type="primary"
             native-type="submit"
@@ -87,6 +90,29 @@
 
 <script>
 import { landingRoute } from "../../router";
+import { getStorage, removeStorage, setStorage } from "../../utils/storage";
+
+const REMEMBER_KEY = "meiyile.remembered";
+const REMEMBER_MS = 24 * 60 * 60 * 1000; // 24 小时
+
+// 简单混淆（非安全加密），避免密码明文落盘
+function encodeCredential(u, p) {
+  try {
+    return btoa(encodeURIComponent(u + ":" + p));
+  } catch (error) {
+    return "";
+  }
+}
+
+function decodeCredential(value) {
+  try {
+    const raw = decodeURIComponent(atob(value));
+    const idx = raw.indexOf(":");
+    return { u: raw.slice(0, idx), p: raw.slice(idx + 1) };
+  } catch (error) {
+    return null;
+  }
+}
 
 export default {
   name: "LoginView",
@@ -96,6 +122,7 @@ export default {
         username: "Fujo",
         password: "",
       },
+      rememberMe: false,
       loading: false,
       rules: {
         username: [{ required: true, message: "请输入账号", trigger: "blur" }],
@@ -108,7 +135,38 @@ export default {
       return process.env.VUE_APP_DEMO_AUTH !== "false";
     },
   },
+  created() {
+    this.restoreRemembered();
+  },
   methods: {
+    // 读取 24 小时内记住的账号密码并自动填充
+    restoreRemembered() {
+      const stored = getStorage(REMEMBER_KEY, null);
+      if (!stored) {
+        return;
+      }
+      if (!stored.exp || Date.now() > stored.exp) {
+        removeStorage(REMEMBER_KEY);
+        return;
+      }
+      const cred = decodeCredential(stored.v);
+      if (cred && cred.u) {
+        this.form.username = cred.u;
+        this.form.password = cred.p || "";
+        this.rememberMe = true;
+      }
+    },
+    // 勾选记住时保存（24 小时），否则清除
+    persistRemembered() {
+      if (this.rememberMe && this.form.username) {
+        setStorage(REMEMBER_KEY, {
+          v: encodeCredential(this.form.username, this.form.password || ""),
+          exp: Date.now() + REMEMBER_MS,
+        });
+      } else {
+        removeStorage(REMEMBER_KEY);
+      }
+    },
     async handleSubmit() {
       const valid = await this.$refs.loginForm.validate().catch(() => false);
       if (!valid) {
@@ -128,6 +186,7 @@ export default {
         } else {
           await this.$store.dispatch("auth/login", this.form);
         }
+        this.persistRemembered();
         const redirect = this.$route.query.redirect || landingRoute;
         this.$router.replace(redirect);
       } catch (error) {

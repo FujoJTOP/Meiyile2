@@ -882,6 +882,15 @@ a {
   color: #8aa396;
 }
 
+.login-remember {
+  margin-bottom: 10px;
+}
+
+.login-remember .el-checkbox__label {
+  color: #7a8d85;
+  font-size: 12.5px;
+}
+
 .login-submit {
   width: 100%;
   height: 46px;
