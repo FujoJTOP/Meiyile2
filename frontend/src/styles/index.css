@@ -1174,11 +1174,20 @@ a {
   border-radius: 5px;
 }
 
-/* 顶栏：底部阴影层次 */
+/* 顶栏：悬浮圆角条（左右留白 + 圆角 + 阴影，浮在页面底色上） */
 .topbar {
-  box-shadow: 0 2px 14px rgba(4, 26, 18, 0.25);
+  margin: 14px 18px 0;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(4, 26, 18, 0.28);
   position: relative;
   z-index: 5;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    margin: 8px 10px 0;
+    border-radius: 10px;
+  }
 }
 
 /* 表单 label 加粗 */
