@@ -1498,3 +1498,89 @@ a {
     animation: none !important;
   }
 }
+
+/* ============ 销售单录入 ============ */
+
+.sale-head .el-card__body {
+  padding: 20px 24px 8px;
+}
+
+.sale-head-form .el-form-item {
+  margin-bottom: 14px;
+  margin-right: 22px;
+}
+
+.sale-head-form .el-form-item__label {
+  padding-bottom: 5px;
+}
+
+.sale-head-note .el-form-item {
+  margin-bottom: 4px;
+}
+
+.price-hint {
+  margin: 4px 0 0;
+  color: #6b7f77;
+  font-size: 12.5px;
+}
+
+.price-hint strong {
+  color: var(--myl-primary);
+}
+
+.sale-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sale-table-count {
+  color: #8a9b94;
+  font-size: 13px;
+}
+
+.sale-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf2ef;
+}
+
+.sale-summary-item {
+  font-size: 15px;
+  color: #2f403a;
+}
+
+.sale-summary-item strong {
+  color: var(--myl-primary);
+  font-size: 18px;
+}
+
+.sale-receive .el-form-item {
+  margin-bottom: 0;
+  margin-right: 16px;
+}
+
+.sale-receive .el-form-item__label {
+  padding-bottom: 0;
+  color: #71817a;
+  font-size: 13px;
+}
+
+/* 商品选择器 */
+.product-picker-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.product-picker-hint {
+  color: #8a9b94;
+  font-size: 12.5px;
+}

@@ -15,9 +15,12 @@
         mode="horizontal"
         class="top-menu"
       >
-        <el-menu-item index="/entry">
-          <span>业务录入</span>
-        </el-menu-item>
+        <el-submenu index="entry">
+          <template slot="title">业务录入</template>
+          <el-menu-item index="/entry/sale">
+            <span>销售单</span>
+          </el-menu-item>
+        </el-submenu>
         <el-menu-item index="/query">
           <span>数据查询</span>
         </el-menu-item>
@@ -35,7 +38,11 @@
       <div class="topbar-spacer"></div>
 
       <div class="topbar-weather" :title="weatherTitle">
-        <WeatherIcon :code="weather ? weather.code : null" :season="season" :desc="weather ? weather.desc : ''" />
+        <WeatherIcon
+          :code="weather ? weather.code : null"
+          :season="season"
+          :desc="weather ? weather.desc : ''"
+        />
         <template v-if="weather">
           <span class="weather-temp">{{ weather.temp }}°</span>
           <span class="weather-city">{{ weather.city }}</span>

@@ -3,6 +3,8 @@ import Router from "vue-router";
 
 import AppLayout from "../layouts/AppLayout.vue";
 import EntryHome from "../views/entry/EntryHome.vue";
+import SaleOrderList from "../views/entry/SaleOrderList.vue";
+import SaleOrderCreate from "../views/entry/SaleOrderCreate.vue";
 import QueryHome from "../views/query/QueryHome.vue";
 import ProductList from "../views/basic/ProductList.vue";
 import UnitList from "../views/basic/UnitList.vue";
@@ -39,6 +41,24 @@ const router = new Router({
           meta: {
             requiresAuth: true,
             title: "业务录入",
+          },
+        },
+        {
+          path: "/entry/sale",
+          name: "SaleOrderList",
+          component: SaleOrderList,
+          meta: {
+            requiresAuth: true,
+            title: "销售单",
+          },
+        },
+        {
+          path: "/entry/sale/new",
+          name: "SaleOrderCreate",
+          component: SaleOrderCreate,
+          meta: {
+            requiresAuth: true,
+            title: "新增销售单",
           },
         },
         {

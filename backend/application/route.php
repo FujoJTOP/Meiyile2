@@ -4,7 +4,6 @@ use think\Route;
 
 // Liveness and readiness endpoints.
 Route::get('/', 'index/Health/index');
-Route::get('/api', 'index/Health/index');
 Route::get('/health', 'index/Health/index');
 Route::get('/api/health', 'index/Health/index');
 Route::get('/api/health/live', 'index/Health/live');
@@ -52,6 +51,18 @@ Route::get('/api/price-types', 'index/Unit/priceTypes');
 // Topbar weather proxy (IP/coordinate based, cached 30 minutes).
 Route::get('/weather', 'index/Weather/index');
 Route::get('/api/weather', 'index/Weather/index');
+
+// Business entry: sale orders (sales/delivery notes).
+// 注意：ThinkPHP 5.0 路由按注册顺序前缀匹配，带 :id 的规则必须放在无参数规则之前，
+// 否则 /sale-orders/2 会被 /sale-orders（index）先匹配。
+Route::get('/api/sale-orders/:id', 'index/SaleOrder/detail', array(), array('id' => '\d+'));
+Route::get('/sale-orders/:id', 'index/SaleOrder/detail', array(), array('id' => '\d+'));
+Route::get('/api/sale-orders', 'index/SaleOrder/index');
+Route::get('/sale-orders', 'index/SaleOrder/index');
+Route::post('/api/sale-orders', 'index/SaleOrder/save');
+Route::post('/sale-orders', 'index/SaleOrder/save');
+Route::delete('/api/sale-orders/:id', 'index/SaleOrder/delete', array(), array('id' => '\d+'));
+Route::delete('/sale-orders/:id', 'index/SaleOrder/delete', array(), array('id' => '\d+'));
 Route::get('/units', 'index/Unit/index');
 Route::post('/units', 'index/Unit/save');
 Route::put('/units/:id', 'index/Unit/update', array(), array('id' => '\d+'));
