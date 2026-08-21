@@ -15,11 +15,11 @@ CREATE TABLE IF NOT EXISTS `myl_notice` (
   KEY `idx_version` (`version`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='更新公告';
 
--- 初始公告：v0.2.0（发布新版本时在此追加新公告即可）
+-- 初始公告：v0.1.3 EA Opt1（发布新版本时在此追加新公告即可）
 INSERT INTO `myl_notice` (`version`, `title`, `content`, `released_at`, `created_at`)
 VALUES (
-  'v0.2.0',
-  '美怡乐管理平台 v0.2.0',
+  '0.1.3',
+  '美怡乐管理平台 v0.1.3 EA Opt1',
   '["新增单位信息模块，适用价格与商品价格体系联动", "新增销售单（送货单）录入与商品选择器", "顶栏季节与本地天气动画（中文市级）", "全新登录页与后台界面视觉升级"]',
   '2026-08-21',
   NOW()
