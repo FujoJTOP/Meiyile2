@@ -34,6 +34,34 @@
       </ul>
 
       <div class="login-foot">美怡乐 · 冷鲜生意，清爽管理</div>
+
+      <div
+        v-if="notice"
+        class="login-notice"
+        :class="{ 'is-new': isNewNotice }"
+      >
+        <div class="login-notice-head">
+          <div class="login-notice-version">
+            v{{ notice.version.replace(/^v/, "") }}
+          </div>
+          <div class="login-notice-title">
+            <strong>{{ notice.title }}</strong>
+            <span>{{ notice.released_at }}</span>
+          </div>
+          <span v-if="isNewNotice" class="login-notice-new">NEW</span>
+        </div>
+        <ul class="login-notice-items">
+          <li v-for="(item, index) in notice.items" :key="index">{{ item }}</li>
+        </ul>
+        <el-button
+          v-if="isNewNotice"
+          type="text"
+          class="login-notice-ack"
+          @click="acknowledgeNotice"
+        >
+          我知道了
+        </el-button>
+      </div>
     </section>
 
     <section class="login-panel">
@@ -70,7 +98,9 @@
             ></el-input>
           </el-form-item>
           <el-form-item class="login-remember">
-            <el-checkbox v-model="rememberMe">记住账号密码（24 小时）</el-checkbox>
+            <el-checkbox v-model="rememberMe"
+              >记住账号密码（24 小时）</el-checkbox
+            >
           </el-form-item>
           <el-button
             type="primary"
@@ -83,28 +113,6 @@
         </el-form>
 
         <div class="login-card-foot">账号 Fujo · 环境账号模式</div>
-
-        <div v-if="notice" class="login-notice" :class="{ 'is-new': isNewNotice }">
-          <div class="login-notice-head">
-            <div class="login-notice-version">v{{ notice.version.replace(/^v/, "") }}</div>
-            <div class="login-notice-title">
-              <strong>{{ notice.title }}</strong>
-              <span>{{ notice.released_at }}</span>
-            </div>
-            <span v-if="isNewNotice" class="login-notice-new">NEW</span>
-          </div>
-          <ul class="login-notice-items">
-            <li v-for="(item, index) in notice.items" :key="index">{{ item }}</li>
-          </ul>
-          <el-button
-            v-if="isNewNotice"
-            type="text"
-            class="login-notice-ack"
-            @click="acknowledgeNotice"
-          >
-            我知道了
-          </el-button>
-        </div>
       </div>
     </section>
   </main>

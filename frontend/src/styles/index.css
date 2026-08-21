@@ -696,7 +696,7 @@ a {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: clamp(56px, 9vh, 96px);
+  margin-bottom: clamp(32px, 5vh, 52px);
 }
 
 .login-brand-mark {
@@ -770,7 +770,7 @@ a {
 
 .login-features {
   max-width: 480px;
-  margin: clamp(36px, 6vh, 60px) 0 0;
+  margin: clamp(28px, 4.5vh, 44px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -800,7 +800,7 @@ a {
 }
 
 .login-foot {
-  margin-top: clamp(40px, 7vh, 72px);
+  margin-top: clamp(28px, 4vh, 44px);
   color: #6f9485;
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -891,14 +891,16 @@ a {
   font-size: 12.5px;
 }
 
-/* 更新公告卡片 */
+/* 更新公告卡片（位于左侧品牌故事区底部，不干扰右侧登录表单） */
 .login-notice {
-  margin-top: 22px;
-  padding: 16px 18px 14px;
-  border: 1px solid #e3ebe6;
+  max-width: 480px;
+  margin-top: 18px;
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(216, 240, 227, 0.22);
   border-radius: 12px;
-  background: linear-gradient(180deg, #f7fbf8 0%, #f1f6f3 100%);
-  box-shadow: 0 1px 3px rgba(16, 42, 33, 0.05);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(4, 26, 18, 0.2);
 }
 
 .login-notice-head {
@@ -932,13 +934,13 @@ a {
 }
 
 .login-notice-title strong {
-  color: #24332d;
+  color: #e8f4ee;
   font-size: 13.5px;
   font-weight: 700;
 }
 
 .login-notice-title span {
-  color: #8a9b94;
+  color: #9fc0b2;
   font-size: 11px;
 }
 
@@ -963,7 +965,7 @@ a {
 .login-notice-items li {
   position: relative;
   padding: 5px 0 5px 18px;
-  color: #4c5f58;
+  color: #c4dcd0;
   font-size: 12.5px;
   line-height: 1.6;
 }
@@ -976,13 +978,14 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #1f7a5a;
-  opacity: 0.8;
+  background: #7fd1b9;
+  opacity: 0.85;
 }
 
 .login-notice-ack {
   margin-top: 6px;
   padding: 0;
+  color: #7fd1b9;
   font-size: 12px;
 }
 
