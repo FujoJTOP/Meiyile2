@@ -64,7 +64,11 @@
           <i class="el-icon-arrow-down"></i>
         </button>
         <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item command="logout">
+          <el-dropdown-item command="settings">
+            <i class="el-icon-setting"></i>
+            设置
+          </el-dropdown-item>
+          <el-dropdown-item command="logout" divided>
             <i class="el-icon-switch-button"></i>
             退出登录
           </el-dropdown-item>
@@ -181,6 +185,14 @@ export default {
       }
     },
     async handleCommand(command) {
+      if (command === "settings") {
+        this.$message({
+          message: "功能待开发，敬请期待",
+          type: "info",
+          duration: 2000,
+        });
+        return;
+      }
       if (command !== "logout") {
         return;
       }
