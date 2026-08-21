@@ -33,8 +33,9 @@ export default {
       window.setTimeout(remove, 700);
     }
 
-    // 启动提示：系统仍在开发中，需用户手动确认
-    window.setTimeout(() => this.showDevNotice(), 800);
+    // 启动提示：系统仍在开发中，需用户手动确认。
+    // 立即弹出（不等启动屏淡出完成），弹窗层级已提到启动屏之上。
+    this.showDevNotice();
   },
   methods: {
     showDevNotice() {

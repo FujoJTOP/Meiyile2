@@ -120,6 +120,11 @@ a {
 }
 
 /* 启动提示框：系统仍在开发中 */
+/* 弹窗层级提到启动屏（#boot-screen, z-index 9999）之上，启动时立即可见 */
+.el-message-box__wrapper {
+  z-index: 10001 !important;
+}
+
 .dev-notice-box {
   border-radius: 10px;
 }
