@@ -5,13 +5,15 @@
         <div class="brand-mark brand-mark-large">美</div>
         <div>
           <div class="auth-title">美怡乐</div>
-          <div class="auth-subtitle">管理平台基础框架</div>
+          <div class="auth-subtitle">下一代智能管理系统集合</div>
         </div>
       </div>
 
       <div class="auth-heading">
         <h1>欢迎回来</h1>
-        <p>登录后进入工作台，业务模块将在此基础上逐步接入。</p>
+        <p>
+          登录后进入工作台。商品、客户、价格与数据报表，将在这套系统中持续接入、统一管理。
+        </p>
       </div>
 
       <el-form
@@ -50,32 +52,32 @@
       </el-form>
 
       <p class="auth-hint">
-        当前为基础框架阶段。演示入口不会请求后端，便于先确认导航、权限和布局骨架。
+        新一代智能管理平台：围绕商品与客户档案构建，业务与数据模块持续演进。
       </p>
     </section>
 
     <aside class="auth-aside">
-      <div class="aside-eyebrow">FOUNDATION / 01</div>
-      <h2>把复杂业务，放进一个稳定的工作台。</h2>
+      <div class="aside-eyebrow">NEXT-GEN / 01</div>
+      <h2>一个入口，管理整个生意。</h2>
       <p>
-        路由、状态、请求和权限入口已经分层，后续业务页面可以按模块独立演进。
+        从商品价格到客户档案，从业务录入到数据查询——一切围绕一套统一的智能系统展开。
       </p>
       <div class="aside-grid">
         <div>
-          <strong>Vue 2</strong>
-          <span>渐进式视图层</span>
+          <strong>智能商品档案</strong>
+          <span>价格体系统一维护</span>
         </div>
         <div>
-          <strong>Element UI</strong>
-          <span>一致的后台组件</span>
+          <strong>客户价格策略</strong>
+          <span>适用价格按单位联动</span>
         </div>
         <div>
-          <strong>Vuex</strong>
-          <span>可追踪的状态</span>
+          <strong>数据集中沉淀</strong>
+          <span>为经营决策提供依据</span>
         </div>
         <div>
-          <strong>Axios</strong>
-          <span>统一请求边界</span>
+          <strong>模块持续演进</strong>
+          <span>业务能力按需接入</span>
         </div>
       </div>
     </aside>
