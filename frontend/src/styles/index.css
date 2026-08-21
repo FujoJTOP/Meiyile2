@@ -143,6 +143,7 @@ a {
 
 .top-menu {
   border-bottom: 0;
+  background-color: transparent;
 }
 
 .top-menu.el-menu--horizontal > .el-menu-item,
@@ -150,11 +151,44 @@ a {
   height: 64px;
   border-bottom: 0;
   font-size: 15px;
+  color: #b9c8c2;
+}
+
+.top-menu.el-menu--horizontal > .el-menu-item:hover,
+.top-menu.el-menu--horizontal > .el-submenu .el-submenu__title:hover {
+  color: #ffffff;
 }
 
 .top-menu.el-menu--horizontal > .el-menu-item.is-active {
   border-bottom: 3px solid #d8f0e3;
+  color: #ffffff;
   background: transparent;
+}
+
+/* 顶部「基本信息」下拉弹层：弹层渲染在 body 下（.el-menu--popup），
+   不继承 .top-menu，白底深字 + 品牌色 hover/选中，避免浅字看不清。
+   Element UI 的 .el-menu--horizontal .el-menu-item:hover 特异性更高，
+   需要 !important 才能压住浅色文字。 */
+.el-menu--popup {
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(7, 42, 31, 0.18);
+}
+
+.el-menu--popup .el-menu-item,
+.el-menu--popup .el-submenu__title {
+  color: #2f403a !important;
+  font-size: 14px;
+}
+
+.el-menu--popup .el-menu-item:hover,
+.el-menu--popup .el-submenu__title:hover {
+  background-color: #eef6f1 !important;
+  color: #0b6e50 !important;
+}
+
+.el-menu--popup .el-menu-item.is-active {
+  color: #0b6e50 !important;
+  font-weight: 600;
 }
 
 .topbar-spacer {

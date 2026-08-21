@@ -14,9 +14,6 @@
         :router="true"
         mode="horizontal"
         class="top-menu"
-        background-color="transparent"
-        text-color="#b9c8c2"
-        active-text-color="#ffffff"
       >
         <el-menu-item index="/entry">
           <span>业务录入</span>
