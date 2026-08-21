@@ -629,19 +629,22 @@ a {
 .auth-brand {
   display: flex;
   align-items: center;
-  margin-bottom: 64px;
+  gap: 14px;
+  margin-bottom: 56px;
 }
 
 .auth-title {
   color: var(--myl-text);
   font-size: 19px;
   font-weight: 800;
+  line-height: 1.4;
 }
 
 .auth-subtitle {
-  margin-top: 4px;
+  margin-top: 5px;
   color: var(--myl-text-muted);
   font-size: 12px;
+  line-height: 1.5;
 }
 
 .auth-heading h1 {
