@@ -3,7 +3,6 @@ import Router from "vue-router";
 
 import AppLayout from "../layouts/AppLayout.vue";
 import HomeView from "../views/Home.vue";
-import EntryHome from "../views/entry/EntryHome.vue";
 import SaleOrderList from "../views/entry/SaleOrderList.vue";
 import SaleOrderCreate from "../views/entry/SaleOrderCreate.vue";
 import PurchaseOrderList from "../views/entry/PurchaseOrderList.vue";
@@ -44,15 +43,6 @@ const router = new Router({
           meta: {
             requiresAuth: true,
             title: "主页",
-          },
-        },
-        {
-          path: "/entry",
-          name: "EntryHome",
-          component: EntryHome,
-          meta: {
-            requiresAuth: true,
-            title: "业务录入",
           },
         },
         {

@@ -7,7 +7,7 @@
         <p>采购进货。明细支持行级折扣与折后金额，底部付款与优惠。</p>
       </div>
       <el-button type="primary" icon="el-icon-plus" @click="openTypePicker">
-        新增进货单
+        新增单据
       </el-button>
     </div>
 
@@ -187,11 +187,15 @@ export default {
       this.$refs.typePicker.open();
     },
     handleTypeSelected(type) {
-      if (type !== "进货单") {
-        this.$message.info(`单据类型「${type}」暂未开放，敬请期待`);
+      if (type === "进货单") {
+        this.$router.push({ name: "PurchaseOrderCreate" });
         return;
       }
-      this.$router.push({ name: "PurchaseOrderCreate" });
+      if (type === "销售单") {
+        this.$router.push({ name: "SaleOrderCreate" });
+        return;
+      }
+      this.$message.info(`单据类型「${type}」暂未开放，敬请期待`);
     },
     goEdit(row) {
       this.$router.push({ name: "PurchaseOrderCreate", query: { id: row.id } });

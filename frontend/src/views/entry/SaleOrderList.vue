@@ -7,7 +7,7 @@
         <p>冰淇淋送货单。购买单位选定后，明细单价按单位的适用价格自动取价。</p>
       </div>
       <el-button type="primary" icon="el-icon-plus" @click="openTypePicker">
-        新增销售单
+        新增单据
       </el-button>
     </div>
 
@@ -204,12 +204,15 @@ export default {
       this.$refs.typePicker.open();
     },
     handleTypeSelected(type) {
-      // 目前仅销售单可录入，其余类型提示开发中
-      if (type !== "销售单") {
-        this.$message.info(`单据类型「${type}」暂未开放，敬请期待`);
+      if (type === "销售单") {
+        this.$router.push({ name: "SaleOrderCreate" });
         return;
       }
-      this.$router.push({ name: "SaleOrderCreate" });
+      if (type === "进货单") {
+        this.$router.push({ name: "PurchaseOrderCreate" });
+        return;
+      }
+      this.$message.info(`单据类型「${type}」暂未开放，敬请期待`);
     },
     goEdit(row) {
       this.$router.push({ name: "SaleOrderCreate", query: { id: row.id } });
