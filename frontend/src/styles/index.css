@@ -240,24 +240,30 @@ a {
 .top-menu.el-menu--horizontal > .el-menu-item,
 .top-menu.el-menu--horizontal > .el-submenu .el-submenu__title {
   height: 64px;
+  margin: 0 3px;
+  padding: 0 16px;
   border-bottom: 0;
+  border-radius: 10px;
   font-size: 15px;
   color: #b9c8c2;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Element UI 水平菜单默认给 hover 项加纯白背景（深色顶栏上非常刺眼），
-   改为柔和提亮：白色 8% 透明度 + 白字，保持深色质感。 */
+   改为圆角选中框：白色 8% 透明度 + 白字，保持深色质感。 */
 .top-menu.el-menu--horizontal > .el-menu-item:hover,
 .top-menu.el-menu--horizontal > .el-submenu .el-submenu__title:hover {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.1);
   border-bottom-color: transparent;
 }
 
+/* 当前菜单项：圆角选中框（浅绿底，替代底部条） */
 .top-menu.el-menu--horizontal > .el-menu-item.is-active {
-  border-bottom: 3px solid #d8f0e3;
+  border-bottom: 0;
   color: #ffffff;
-  background: transparent;
+  background-color: rgba(216, 240, 227, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(216, 240, 227, 0.28);
 }
 
 /* 顶部「基本信息」下拉弹层：弹层渲染在 body 下（.el-menu--popup），
