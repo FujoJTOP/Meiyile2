@@ -46,6 +46,7 @@ Route::put('/api/product-categories/:id', 'index/ProductCategory/update', array(
 Route::delete('/api/product-categories/:id', 'index/ProductCategory/delete', array(), array('id' => '\d+'));
 
 // Basic information: units (customers/suppliers) and their applicable price.
+Route::get('/price-types', 'index/Unit/priceTypes');
 Route::get('/api/price-types', 'index/Unit/priceTypes');
 Route::get('/units', 'index/Unit/index');
 Route::post('/units', 'index/Unit/save');
