@@ -84,10 +84,9 @@
         </el-form-item>
       </el-form>
       <p v-if="currentPriceLabel" class="price-hint">
-          当前购买单位适用价格：<strong>{{ currentPriceLabel }}</strong
-          >，添加商品后单价按此取价。
-        </p>
-      </div>
+        当前购买单位适用价格：<strong>{{ currentPriceLabel }}</strong
+        >，添加商品后单价按此取价。
+      </p>
     </el-card>
 
     <el-card shadow="never" class="table-card">
